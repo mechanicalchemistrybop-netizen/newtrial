@@ -1,4 +1,4 @@
-/* Money dashboard service worker · v18.0
+/* Money dashboard service worker · v18.1
    - Opens instantly from the cached shell, then checks for a newer index.html in the background
      (a single non-intrusive "New version ready" prompt appears in the app; never auto-reloads mid-edit).
    - Precaches only core shell & icons (SheetJS + Chart.js are already bundled inside index.html),
@@ -6,7 +6,7 @@
    - Supports URL hash/query shortcuts offline, version reporting (GET_VERSION), and branded offline fallback.
    - Never touches IndexedDB/localStorage, never caches workbooks (.xlsx/.csv), Google APIs, quote feeds,
      oauth-callback.html, or any other cross-origin financial data. */
-const VERSION = 'v18.0';
+const VERSION = 'v18.1';
 const SHELL = 'nx-shell-' + VERSION;
 const FONTS = 'nx-fonts-v1';
 const RUNTIME = 'nx-runtime-v1';
@@ -24,7 +24,11 @@ const CORE_ASSETS = [
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(SHELL).then(c =>
-      Promise.all(CORE_ASSETS.map(a => c.add(new Request(a, { cache: 'reload' })).catch(() => {})))
+      Promise.all(CORE_ASSETS.map(a =>
+        c.add(new Request(a, { cache: 'reload' })).catch(err => {
+          console.warn('[sw] precache skipped:', a, err && err.message);
+        })
+      ))
     )
   );
 });
