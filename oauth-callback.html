@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2FB457">
+<title>Money — Returning to app</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#F4F8F3;color:#142117;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .card{width:min(420px,100%);background:#fff;border:1px solid #d9e6dc;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 12px 32px rgba(20,33,23,.08)}
+  .badge{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;background:#2FB457;color:#fff;font-weight:800;font-size:24px}
+  h1{margin:0 0 8px;font-size:1.25rem}
+  p{margin:0 0 18px;color:#4f6254;font-size:.94rem;line-height:1.5}
+  .err{color:#b42318}
+  a.btn{display:inline-block;padding:12px 22px;border-radius:12px;background:#2FB457;color:#fff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="badge">₹</div>
+  <h1 id="title">Returning to Money…</h1>
+  <p id="msg">Completing Google sign-in in the Android app.</p>
+  <a id="openBtn" class="btn" href="com.pradeep.money://oauth" hidden>Open Money app</a>
+</div>
+<script>
+(function () {
+  var hash = (location.hash || '').replace(/^#/, '');
+  var search = (location.search || '').replace(/^\?/, '');
+  var payload = hash || search;
+  var params = new URLSearchParams(payload);
+  var title = document.getElementById('title');
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('openBtn');
+
+  if (params.get('error')) {
+    title.textContent = 'Google sign-in not completed';
+    msg.className = 'err';
+    msg.textContent = params.get('error_description') || params.get('error');
+  } else if (!params.get('access_token')) {
+    title.textContent = 'No sign-in token received';
+    msg.className = 'err';
+    msg.textContent = 'You can close this tab and return to the Money app.';
+    return;
+  }
+
+  var target = 'com.pradeep.money://oauth#' + payload;
+  btn.href = target;
+  btn.hidden = false;
+  try {
+    location.replace(target);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

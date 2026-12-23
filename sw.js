@@ -1,12 +1,12 @@
-/* Money dashboard service worker · v17.1
+/* Money dashboard service worker · v17.2
    - Opens instantly from the cached shell, then checks for a newer index.html in the background
      (a single non-intrusive "New version ready" prompt appears in the app; never auto-reloads mid-edit).
    - Precaches only core shell & icons (SheetJS + Chart.js are already bundled inside index.html),
      reducing install size by ~1.1 MB while caching libs/ and Google Fonts lazily on demand.
    - Supports URL hash/query shortcuts offline, version reporting (GET_VERSION), and branded offline fallback.
    - Never touches IndexedDB/localStorage, never caches workbooks (.xlsx/.csv), Google APIs, quote feeds,
-     or any other cross-origin financial data. */
-const VERSION = 'v17.1';
+     oauth-callback.html, or any other cross-origin financial data. */
+const VERSION = 'v17.2';
 const SHELL = 'nx-shell-' + VERSION;
 const FONTS = 'nx-fonts-v1';
 const RUNTIME = 'nx-runtime-v1';
@@ -110,8 +110,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  /* Cross-origin APIs / quote feeds / workbooks: strictly network-only */
-  if (u.origin !== location.origin || sensitive(u)) return;
+  /* Cross-origin APIs / quote feeds / workbooks / OAuth relay: strictly network-only */
+  if (u.origin !== location.origin || sensitive(u) || /\/oauth-callback\.html$/i.test(u.pathname)) return;
 
   /* App shell navigations: instant cache hit + background freshness check (2.5s cap if cold) */
   if (r.mode === 'navigate') {
