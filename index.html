@@ -13,6 +13,10 @@
         - changelog modal: title, "Last modified" line, and a new first <li>
         - sw.js CACHE name (separate file) so installed PWAs pick up the update
  VERSION LOG (newest first)
+   v18.0 | 23 Dec 2026, 16:25 IST | Atelier Motion visual overhaul (elevated light/dark surfaces, hero sheen, staggered scroll reveals, pointer spotlight,
+         |                        | tactile press ripples, frosted mobile dock, scroll progress hairline, smooth privacy blur, Command Palette Ctrl/Cmd+K);
+         |                        | Full Reminders Center & native Android notifications (custom CRUD reminders with repeat/snooze, configurable Calendar due-date
+         |                        | lead days & time, high-priority notification channel, Mark paid / Snooze shade actions, test alert, live bell badge)
    v17.2 | 23 Dec 2026, 12:44 IST | Fixed Android status bar overlap via native WindowInsets padding & dynamic theme-matched bar colors (MoneyNative);
          |                        | Fixed Google Sign-In Error 400: origin_mismatch on Android APK by adding system-browser OAuth relay (oauth-callback.html -> com.pradeep.money://oauth)
    v17.1 | 23 Dec 2026, 12:08 IST | Fixed Sales Ledger entries not appearing (case/space-insensitive sheet lookup, blank/title rows above headers,
@@ -43,8 +47,8 @@
    v15.0 | 2 Dec 2026            | previous release (see changelog modal for details)
 =====================================================================
 -->
-<meta name="app-version" content="17.2">
-<meta name="app-updated" content="2026-12-23 12:44 IST">
+<meta name="app-version" content="18.0">
+<meta name="app-updated" content="2026-12-23 16:25 IST">
 <meta name="theme-color" content="#2FB457">
 <meta name="description" content="Personal finance PWA: net worth, investments, portfolio, sales ledger, merged loans &amp; credit cards, KPI command center, and calendar.">
 <meta name="mobile-web-app-capable" content="yes">
@@ -667,9 +671,9 @@ html body{font-variant-numeric:tabular-nums}
   </div>
  </section>
 
- <footer class="appfoot"><span class="chip" id="file" title="Current workbook and last update time">No workbook</span><span class="ver" id="appVer" title="Application version">Version 17.2</span><span>Finance Dashboard · updated 23 Dec 2026, 12:44 IST · v17.2</span><span class="dotsep">•</span><span>Your entries are saved in this browser</span><button type="button" class="changelog-link" id="openGuideLink">How to use</button><button type="button" class="changelog-link" id="openAppLock">🔒 App lock</button><button type="button" class="changelog-link" id="openChangelog">▤ Changelog</button><button type="button" class="changelog-link" id="openAbout">ⓘ About</button></footer>
-<div class="changelog-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div class="changelog-box"><div class="changelog-head"><div><h2 id="aboutTitle">About this app</h2><p class="mut">Finance Dashboard · Version 17.2</p></div><button type="button" class="btn sm" id="closeAbout" aria-label="Close about">✕</button></div><div class="v7use"><p><b>Author:</b> Pradeep Kumar</p><p>This dashboard was created with the help of AI, strictly for the author’s personal use. It is not financial advice, not a commercial product and not offered as a service.</p><p>Your workbook is read in your own browser. Figures and projections are only as accurate as the data you enter, so please verify important numbers with your bank, broker or fund house.</p></div></div></div>
-<div class="changelog-backdrop" id="changelogModal" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div class="changelog-box"><div class="changelog-head"><div><h2 id="changelogTitle">Version 17.2 · Changelog</h2><p class="mut">Last modified: 23 Dec 2026, 12:44 IST · changes included in this release</p></div><button type="button" class="btn sm" id="closeChangelog" aria-label="Close changelog">✕</button></div><ul><li><b>23 Dec 2026, 12:44 IST (update v17.2): (1) Fixed Android status bar overlap — the native app now applies exact WindowInsets padding (status bar, camera cutouts, gesture bar) on all WebView versions and dynamically syncs system bar background colors &amp; icon contrast with the active theme via MoneyNative. (2) Fixed Google Sign-In Error 400: origin_mismatch in the Android APK — native sign-in now launches the system browser with the HTTPS OAuth relay (oauth-callback.html → com.pradeep.money://oauth) and verifies CSRF state before saving the token.</b></li><li><b>23 Dec 2026, 12:08 IST (update v17.1): (1) Fixed Sales Ledger rows not appearing in the dashboard — sheet lookup is now case/whitespace-insensitive, header scanning tolerates blank or title rows above headers (plus A–K positional fallback), comma/₹ formatted numbers like &quot;19,237&quot; parse correctly, DD-MM-YYYY dates (e.g. 21-12-2026) and rich data-type objects are handled safely, and blank proceeds / P&amp;L auto-calculate. (2) Added a &quot;Previous sale (log only)&quot; mode in the Sell dialog and a &quot;＋ Add previous sale&quot; button in the Sales transaction log so historical sales can be added directly without deducting current holdings.</b></li><li><b>23 Dec 2026, 09:47 IST (update v17.0): (1) KPI Command Center upgrade — added live 6-metric executive snapshot strip (Net worth, Portfolio, Savings rate, Plan execution, Card utilization, Sales funds), 4-metric Financial Health Benchmarks card, monthly Sales proceeds tile, Calendar plan execution &amp; sales breakup, CSV export, and fixed ReferenceError: kpiRender. (2) Fixed sales updates in web dashboard — resolved uncaught ReferenceError: toast, restored desktop Sell button, Sales summary &amp; history visibility, merged workbook + local SALES on load, synced sales across Overview/Invest/Portfolio/KPIs, adjusted workbook comparison, and added undo for unexported sales. (3) Merged Loans &amp; Credit Cards into one unified Loans &amp; Cards section with a combined Liabilities Hero, split bar, monthly debt outflow, and All / Loans / Credit Cards filter pills. (4) Improved PWA — updated manifest.webmanifest with matching theme/background colors, launch_handler &amp; 5 quick-action shortcuts; upgraded sw.js to v17.0 with lean core precache, reliable HTML diff detection, offline fallback page, ignoreSearch shortcut support &amp; GET_VERSION messaging; added URL hash routing; replaced iOS install alert() with a clean sheet; removed duplicate update toast.</b></li><li><b>9 Dec 2026, 10:00 IST (update v16.9): Android app integration (Capacitor). Exporting the updated Excel (and any other download) now opens the Android share sheet, because files cannot be downloaded from a WebView. Fingerprint / face unlock for the app lock uses the native biometric prompt (the web fingerprint method does not work inside the WebView). Due-date reminders: a Workbook setting schedules a notification the day before and on the due date for unpaid calendar items. Light haptic feedback on ticks, Mark paid and switches. Status-bar icons follow the app theme. Safe-area spacing uses Capacitor’s inset variables with the standard env() as fallback. Everything is a no-op in a normal browser and when a plugin is not installed.</b></li><li><b>8 Dec 2026, 10:00 IST (update v16.8): Phone redesign, build B. Plan: the month grid is replaced by a scrolling day strip with an agenda for the chosen day (due today, overdue, later this month), a progress bar, and your animated tick on every row (it uses the planner’s own handler, so paid amounts, the log and alerts stay in step); Show full month brings the old grid back. Cards: the summary header is compact, the overdue banner is hidden (the dues list below has it) and the cards come first. Desktop is unchanged.</b></li><li><b>7 Dec 2026, 18:00 IST (update v16.7): Phone redesign, build A. Home: net worth, then a Today list (items due in the next few days with a Mark paid button, card utilisation, biggest mover), a This month ring (paid vs planned from the calendar), quick actions (Purchase, Mark paid, Sell), and a Show more details toggle that holds the older cards. Invest: tapping a holding opens a bottom sheet with today’s price chart, invested/current/returns, the sales-fund vs external split, Add purchase and Sell, and a link to the full details. Desktop is unchanged.</b></li><li><b>7 Dec 2026, 10:00 IST (update v16.6): App shell. On phones every dialog (About, changelog, usage, calendar alerts, app lock) is now a bottom sheet with a grab handle, the same corners as the existing sheets, and swipe-down to close; the Android back button and the swipe use the same close routine. A reusable FD.sheet component, skeleton loaders and a shared empty state are in place for the page redesigns. Profile and Calendar cards no longer touch the screen edges. The Monthly KPIs page shows a skeleton while loading and the shared empty state when there are no purchases.</b></li><li><b>6 Dec 2026, 16:00 IST (update v16.5): Design tokens and older-WebView support. One token set (type scale, spacing, radius, motion, touch size, colour roles that alias the existing theme variables) now drives the newer components. Digits use tabular figures everywhere, and phones use one font family for text and numbers. For older Android WebViews: tints that use color-mix() (about 420 in the app) are converted to plain rgba() colours when the WebView lacks it, and AbortSignal.timeout (used for quote fetching) is provided when missing. Nothing changes on current WebViews.</b></li><li><b>6 Dec 2026, 11:00 IST (update v16.4): Android quick fixes. Fonts (Figtree, Geist, Geist Mono, Sora) are now bundled in the file, so text no longer falls back to a serif face on phones. On phones: the bottom bar fits all five items (stray chevron removed), page titles are no longer cut off (theme dropdown hidden; use the lamp or Profile), buttons and tabs are at least 44 px, text is at least 12 px, Overview drops the duplicate donut and the 01–06 numbering, insight chips scroll in one row, Cards shows a compact header with a swipeable summary strip, and the layout respects the status bar and gesture bar. The Android back button now closes sheets, then returns to the previous page, and exits only from the first page. Heights use 100dvh with a fallback for older WebViews.</b></li><li><b>5 Dec 2026, 17:00 IST (update v16.3): Speed. The XLSX and Chart.js libraries (about 800 KB of JavaScript) are now parsed only when first needed instead of at start-up. The animation-speed observer no longer scans every animation on every page change at normal speed. The count-up numbers animate at most 24 figures per page (was 150) in 0.7 s and no longer force a layout per figure. Chart widgets are rebuilt only when their data changed. Off-screen holding rows are skipped by the renderer, and the CSS is minified. Look and behaviour are unchanged.</b></li><li><b>5 Dec 2026, 13:00 IST (update v16.2): (1) Removed the empty net-worth trend chart from Overview; the net-worth bridge now spans the page. (2) Removed the Executive Performance Scorecard from Portfolio &gt; Performance. (3) Activity &gt; Contributions: a Month filter on “Holding-wise contribution” shows any single month’s purchases per holding, split by sales fund and external source. (4) Monthly KPIs rebuilt around charts: side-by-side bars per month for sales funds vs external source, mutual funds vs stocks, and calendar planned vs paid; click any month for a breakup by category, funding source and holding. (5) Navigation merged from 10 items to 5 sections: Overview, Invest (Investing, Portfolio), Liabilities (Loans, Cards), Plan (Calendar, Monthly KPIs) and Workbook (Excel sheet, Guides, Profile), with a sliding section tab bar. All pages are unchanged underneath.</b></li><li><b>4 Dec 2026, 21:30 IST (update v16.0): Insights layer. Overview: net-worth trend (one point is saved per day you open the app) with 1M/6M/1Y/All range and a crosshair tooltip; a net-worth bridge showing assets added and liabilities subtracted; dismissible smart-insight chips (card utilisation above 30%, SIPs due within 3 days, biggest mover, concentration). Portfolio &gt; Performance: holdings treemap coloured by today’s change, allocation donut, and monthly contributions split by funding source.  Fix: Portfolio tab subtitles were hidden on narrower windows. Charts honour the hide-values eye and reduced motion.</b></li><li><b>4 Dec 2026, 15:00 IST (update 16 · v15.9): (1) New KPIs page in the side menu (and the phone bottom bar). Pick a month by dragging the month track, with the arrows, or by tapping the columns: Folding KPI Columns animate Consumed (Calendar paid / invested), Sales fund, External and Invested. Below are Stocks / Mutual funds / Total cards, a Funding source split for the month, a Contribution-by-holding table (entries, units, this month, sales fund, external, all-time and a share bar) and a month-by-month table. (2) Tap “Stocks this month” or “Mutual funds this month” (KPIs page and Portfolio → Activity → Contributions) to filter the holding table below; tap again, or the Total card, to clear. (3) Activity → Contributions holding list is now a real table with a Share column instead of stacked cards. (4) The day / evening pull-cord lamp now hangs beside the profile avatar in the top bar.</b></li><li><b>4 Dec 2026, 13:00 IST (update 15 · v15.8): Profile &amp; settings redesigned to a minimal look: flat single column, small section labels, hairline rows and quiet outline buttons. Removed duplicates: the Open / Reload / App lock buttons in the header, the extra “Change PIN” row, the repeated App lock and Experience links in Help, and the repeated workbook name.</b></li><li><b>4 Dec 2026, 12:00 IST (update 14 · v15.7): (1) Portfolio: Latest price / NAV, Day change and Day amount no longer show under every holding; they appear when the holding name is tapped (web and phone). (2) Activity: the three contribution cards now sit on one line. (3) Activity: more space at both sides of the holding-wise list and totals; the “Added this month” name chips are removed. (4) Calendar: the selected item has an animated tick box that fills the planned amount (untick clears it).</b></li><li><b>4 Dec 2026, 10:00 IST (update 13 · v15.6): (1) Fixed: on web Portfolio the Realised P&amp;L / Contributions switch was hidden behind the tab bar (the redesigned bar had lost its sticky positioning). (2) Calendar: “Coming up” now only lists as many entries as fit the height of the calendar; “Show all” opens a scrollable list inside the same height. (3) Profile: “Live quote feed &amp; Worker URL” is a compact collapsible card (heading plus a one-line status, details open on click). (4) Cards: the 3D deck now sits beside “Upcoming Dues &amp; Settlement Priority”, the selected-card details run horizontally across the full width below, and the Card Wallet / Ledger / Planner tab bar is redesigned to span the page with a sliding highlight and smoother page transitions.</b></li><li><b>3 Dec 2026, 16:30 IST (update 12 · v15.5): Web Portfolio. (1) Activity (Realised P&amp;L and Contributions) now uses the full page width, with Realised P&amp;L and the sales log as proper tables on wide screens. (2) Contributions has a new “Contribution by funding source” section that splits every purchase into Available sales fund and External source (totals, share, this month, by Stocks / Mutual funds), and the holding-wise and month-wise tables gain the same two columns. (3) The Holdings / Performance / Wealth plan / Activity bar is redesigned: one rounded bar, icon tiles, equal-width tabs and a sliding highlight. (4) Every column in the holdings list now sorts: click a header to sort, click again to flip ascending / descending (arrow shows the direction); missing values always sit last. (5) The graph that opens under a holding shows the price, change vs previous close and time as you move the mouse (or finger) along it, with a guide line and dot.</b></li><li><b>3 Dec 2026, 15:10 IST (update 11 · v15.4): Web Portfolio holdings list now spans the full page with more detail on every row: trend, price / NAV, average cost, invested, current value, day change, total returns and allocation. Column headers sort the list (Holding, Current value, Total returns) and a totals row sits at the bottom. The top bar and summary are unchanged; phones keep the compact list.</b></li><li><b>3 Dec 2026, 14:05 IST (update 10 · v15.3): The new minimal Portfolio now also works on the web dashboard: one summary block, pills under it, four tabs (Holdings, Performance, Wealth plan, Activity), compact rows, Show all after 10 holdings and the ⋮ menu. Credit cards now read only the current month’s rows from the Credit Cards sheet (it falls back to the latest earlier month if the month is missing), and the month is shown next to the card overview. The amount paid by you (Total Amount paid, column N) is added to the Calendar as a “Card Payment” entry for each card, with the planned amount taken from “To pay by me”.</b></li><li><b>3 Dec 2026, 13:05 IST (update 9 · v15.2): Phone Portfolio is cleaner. The top is one summary block (value, today’s move, invested and returns; the ticker strip, eye and chart buttons are gone) and the filter pills sit under it in plain sentence case. Tabs are now Holdings, Performance, Wealth plan and Activity: Activity holds Realised P&amp;L and Contributions behind a two-way switch, and Deep dive opens from a holding (Open deep dive). Holdings show a one-line name, a smaller trend line and compact values (₹4.23L, ₹1.24Cr, no paise); only gains and losses are coloured. An open holding shows Invested, Current value, Profit/loss and Avg cost, with the rest under More details. The list shows your top 10 with Show all. The floating Add button is replaced by Add purchase in the ⋮ menu on this page. Web layout is unchanged.</b></li><li><b>3 Dec 2026, 09:55 IST (update 8 · v15.1): Scroll-progress bar removed (web and phone). Day/evening theme now switches with a pull-cord lamp at the top centre (pull the cord, or use Enter on the lamp). Desktop sidebar is collapsible with a sliding highlight and tooltips. Phones: smooth direction-aware page transitions, springy bottom bar, lighter rendering (no blur layers), haptic taps, pull-down-to-refresh and an offline notice.</b></li><li><b>2 Dec 2026 (update 7): The workbook is now one sheet — Realised P&amp;L, Sales Ledger and Dashboard Entries are read from and saved to the tables under the holdings on Stock &amp; MF Tracking (older multi-sheet files still open). New holdings can use any of the 20 spare rows. The KPI section is removed. The portfolio deep dive shows the holding’s contribution (totals, recent entries, month-wise), and tapping a stock or fund name in Portfolio opens its recent contribution below it (inside the card on phones). Moving between bottom-bar pages on phones no longer animates. Downloaded workbooks are named “Finance dashboard_dd-mm-yy_hh-mm.xlsx”. Also fixed: adding or editing a holding no longer writes the investment amount into the Type column.</b></li><li><b>2 Dec 2026 (update 6): Layout editor can now delete a block (🗑) and restore it from the “Deleted blocks” list in the editor bar; “Reset page” and “Reset all” also bring blocks back. Confetti removed when a target is completed (the small target-met message stays). Calendar dates use the Elastic Sub-Grid hover: the hovered day’s column and row stretch and its hidden tasks fade in (desktop; on phones tap a day to see its tasks). Coming up shows four tasks with Show all / Show less below. The dark-theme animated background is removed on phones. On phones, swipe left or right to move through the bottom bar; on pages with tabs (Portfolio, Cards) scroll until the tab bar is pinned under the top bar, then swipe to change tab. Android app: Chart.js, SheetJS and the data-label plugin are now built into this file, exports open the Android share sheet, and the install button is hidden inside the app, so replacing index.html in the APK is enough.</b></li><li><b>1 Dec 2026 (update 5): Edit page layout. Use the layout button in the top bar (or Profile → View → Page layout → Edit) to resize and reorder the blocks on Overview, Invest, Loans, Cards, Portfolio and Calendar. Drag a block’s corner or pick ¼, ⅓, ½, ⅔, ¾ or Full width; use the arrows to move it earlier or later. Changes save on this device automatically. “Reset page” and “Reset all” bring back the original layout. On phones (one column) only the order can be changed.</b></li><li><b>1 Dec 2026 (update 4): Guides rows now run the full page width with balance, monthly deduction and maturity / loan amount shown on each row, and an open row uses two columns (guidance and plan on the left, figures and Master file details on the right). The Net worth tile on Overview now has Assets and Liabilities bars; tap one to expand its breakdown by type. The Total current investment tile on Invest has a short summary and bars by purpose; tap a purpose to see its holdings.</b></li><li><b>1 Dec 2026 (update 3): Guides is now an index list. Each guide is one row; hover it (or focus it with the keyboard) to preview it open, tap or click to keep it open, and click again or press Esc to close. Other rows dim while one is open. Overview and Invest show their key figures (monthly plan, home loan repaid, take-home, projected maturity and so on) in the same kind of list; open a row for details and its “See full breakdown” button.</b></li><li><b>1 Dec 2026 (update 2): Calendar: the table below the checklist is hidden; tap a checklist item to show just its entry (tap again to hide it), on web and mobile. How-to guides and Profile now pack their cards in columns so no blank gaps are left, and other pages fill gaps where they can. The top-right profile button and the Profile header show a default avatar, and Profile → View → Profile photo lets you upload your own picture (kept on this device only) or reset it. The Sky theme now uses the Layered Waves background.</b></li><li><b>1 Dec 2026: The old right-edge scroller and the Tracing Beam are gone. A Crate Scroll Progress bar (rolling vinyl disc, jump-to-section ticks, back-to-top button) now sits at the bottom of the screen. The Calendar gets an animated Checklist: each payment or investment shows a ring that closes with a tick once it is fully paid, a progress bar fills as you go, and a Done stamp pops at 100%. Tap a checklist row to jump to its line in the table.</b></li><li><b>1 Dec 2026: The page scrollbar on the right is replaced by a Tracing Beam: a thin line with a glowing gradient that follows how far down the page you are. It does not take clicks, hides when the page does not scroll, and the glow is switched off when your device asks for reduced motion.</b></li><li><b>30 Nov 2026: Signing in with Google now shows the account holder’s name in Profile (with the email beside it in the cloud backup dialog) and a default avatar replaces the ₹ badge. The page scrollbar on the right is hidden; scrolling works as before. Note: you will be asked to approve the extra “see your name” permission the next time you sign in.</b></li><li><b>30 Nov 2026: Menu moved to the left and Profile removed from it (use the profile icon at the top right). Top bar: Install and Profile swapped, Experience removed (it is in Profile). Profile: Workbook and Excel file information merged into one card, Help &amp; about moved to the bottom. Cards: the 3D deck is replaced by a looping Coverflow you swipe or drag, with the front card ringed.</b></li><li><b>v15.0: Fixed Portfolio → Wealth plan → Investing Channel Mix. The drill-down (“Investments identified in bank ledger”) now reads the MF&amp;Stock Ledger sheet, so MF Autopay, OT MF Buy, Stock Autopay and OT Stock buy show their real amounts and percentages instead of ₹0, and opening a bar lists the month-wise payments. The donut now sits centred in a taller card, with amount labels outside the ring (the small SIP slice no longer overlaps) and a legend showing amount and share.</b></li><li><b>v14.8: Calendar entries now follow renamed items. If the Calendar Entries sheet (or amounts saved on this device) use an old item name such as “Mutual Funds-Pradeep Kumar” and the Master file now says “Mutual Funds”, they are matched to the current item, so Mutual Funds, Home Loan, Home Loan Insurance and Auto Loan no longer show as pending.</b></li><li><b>v14.7: Calendar now follows the workbook’s “Calendar Entries” sheet more closely. For each month and item, an entry missing here is filled in, and if both have an amount the one saved later wins (the sheet’s “Last updated” against your last edit on this device). A note under Pending this month says how many entries were loaded, updated or already matched, or why nothing could be loaded.</b></li><li><b>v14.6: Portfolio now shows when prices were last updated, with the date and time, how long ago it was and how many holdings refreshed. It is remembered on the device, so it is still shown after you reopen the app or when saved prices are used.</b></li><li><b>v14.5: Funds from sales now show the full calculation: received from sales minus the amount used to buy MF / stock = available. The breakdown appears in Portfolio under Funds available from sales and in the Overview Assets drill-down (Funds available).</b></li><li><b>v14.4: Calendar paid / invested amounts are now read from the workbook’s “Calendar Entries” sheet when you open it. Any month and item this device does not already have is filled in from the sheet, so Mutual funds and other entries no longer show as pending on a device that never saw them. Amounts already on this device are never overwritten, and an entry you clear here stays cleared.</b></li><li><b>v14.3: Web Portfolio holdings table redesigned to be minimal. Each holding shows its name with type, units and average cost underneath (the separate Units / Avg cost columns are gone). Columns are now Instrument, Price with day change %, Day change (click the header to switch to Current value), Invested, P/L and today’s trend. The trend graph shows today’s movement, or the last business day’s with its date when the market is closed. Yahoo ID / scheme code and display name moved behind the ✎ button on each row.</b></li><li><b>v14.2: (1) Fixed: today’s price graph colour now follows the day change against the previous close, green for a gain and red for a loss, in the mobile list, the mobile detail graph and the web Trend column. The intraday line now starts at the previous close, so a gap-down is drawn as a fall. (2) Fixed: the selected option in the web segmented controls (All / Active / Closed…) was invisible. (3) The floating ₹ button on phones tucks away while you scroll down so it no longer covers values.</b></li><li><b>v14.1: (1) Fixed: pages did not scroll in the mobile PWA (caused by the pull-to-refresh guard added in v14.0). (2) Fixed: the bottom-bar selection highlight is now centred on the active tab. (3) Portfolio graphs: the MF / stock list graphs (mobile PWA) and the Trend graphs (web) now show the current day only: today’s intraday movement for stocks, and the latest NAV against the previous NAV for funds. Day / Month / Year ranges are explored in Deep dive and the trend expander. Long price history is loaded separately so the ranges still work. (4) New: “Try with demo sheet” on the start screen loads a complete fictional workbook (holdings, ledger, loans, cards, P&amp;L, calendar) and selects it automatically on web and mobile. (5) Mobile PWA polish.</b></li><li><b>v14.0: (1) Web dashboard: main page is wider (up to 1480 px), cards, headers and footer refined, and the stray shadow on the right edge removed. (2) Digit animation on the web dashboard rewritten: numbers now count up in place exactly like the mobile app, with no ghost or doubled digits. (3) Mobile PWA: pulling down to refresh no longer brings back the lock screen / password. The app stays unlocked across a refresh while you are using it, the pull-down refresh updates live prices without reloading the page, and the native browser reload is disabled. The app also no longer reloads itself after an update; a “New version ready” prompt appears instead. (4) Mobile PWA speed: instant launch from the saved copy with silent background update, fonts load without blocking the first paint and are cached for offline, lighter animations and effects on phones, faster taps and a cleaner look. The floating ✦ button on phones moved into the footer (✦ Experience).</b></li><li><b>v13.2: fixed Mutual Fund NAVs that stayed old (Parag Parikh Flexi Cap and others). NAV is now read from several sources in turn — mfapi.in, then the official AMFI NAV file, and your Yahoo ID if one is set — and the newest NAV date wins, so a source that lags or is unreachable no longer leaves an old price. The Price diagnostics table shows the source and NAV date used, and a warning appears if the newest NAV found is more than 5 days old. The day change is now measured against the NAV before the one shown.</b></li><li><b>v13.1 (mobile PWA): fixed the bottom-bar icons that disappeared when a tab was selected (the v13.0 style hid the icon layer); selected tabs now show a bold icon on a soft pill and the missing Excel icon is added. Layout and design reworked in the style of the Groww app: white full-width sections split by thin grey bands, bold balances, a flat bottom bar, outlined filter pills, underline Portfolio tabs and a clean app bar. Same content, tabs and features; the web dashboard is unchanged.</b></li><li><b>v13.0: complete visual overhaul of the web dashboard and the mobile PWA with the same tabs, data and features. New “Passbook” look: solid, flat surfaces instead of blur effects (noticeably smoother and faster), a sliding tab indicator, a floating bottom dock on phones, refined cards, headers, tables and dialogs, and springy press / page-transition animations that respect “reduce motion”. The app-lock screen is redesigned with a light theme, a pulsing logo, animated keypad, padlock that unlocks on success, and a matching light PIN-setup sheet.</b></li><li><b>v12.12: quotes are rejected if Yahoo returns a different ticker or a non-INR currency (the next ID is tried instead); stocks are fetched 3 at a time to avoid Yahoo rate limits; a “Price diagnostics” table in Live quote feed shows each holding’s sheet ID, ticker used, price and status, with a ⚠ count on the panel title.</b></li><li><b>v12.11: Stock &amp; MF Tracking now reads the “Best Yahoo ID” (column J) and “BSE Alternative” (column K) headers. The best ID is tried first and the BSE alternative is used automatically if Yahoo has no price for it. The older “BSE Code-…, Yahoo finance Price ID-…” text still works.</b></li><li><b>v12.10: the default Yahoo ID for National Stock Exchange of India is now 544937.BO (BSE code; the stock is BSE-listed only), replacing NSE.BO.</b></li><li><b>v12.9: National Stock Exchange of India now uses the Yahoo ID NSE.BO by default (no manual entry or refresh needed; you can still override it). The “Updated x/y holdings” message and the Online quote Worker URL are now hidden inside the collapsed “Live quote feed” panel below the holdings list.</b></li><li><b>v12.8 (mobile): every holding now has a Yahoo Finance ID box in its details (stocks and mutual funds). Enter a ticker such as HDFCBANK.NS, a BSE code or a Yahoo fund ticker, tap Check &amp; save, and that ID is used for the live price, day change and trend graph. It is verified before saving, remembered on this device, included in the cloud backup, and can be reset to the automatic source. Previous close is now taken from the prior daily bar when intraday data is unavailable.</b></li><li><b>v12.7: Fixed blank Portfolio → Performance and Wealth plan cards. Investment by Month now shows one-time and SIP / autopay for stocks and mutual funds straight from the MF&amp;Stock Ledger sheet; Portfolio Insights, Channel Mix and Cumulative Accumulation charts fill correctly. Mobile touch and chart-size polish, faster offline service worker.</b></li><li><b>v12.6: Portfolio analytics are rendered independently so one chart cannot prevent the executive summary, allocation matrix or ledger insights from appearing. Wealth-plan SIP vs One-Time and cumulative investment charts now render directly from the parsed Ledger Sheet / MF&amp;Stock Ledger, with visible error and empty states.</b></li><li><b>v12.5: Added support for the latest master workbook’s “Ledger Sheet” name and month-summary table layout.</b></li><li><b>v12.3 (mobile): Portfolio Sort, value switch (Current / 1D returns / Total returns / Price) and the All / Stocks / Mutual funds summary now rotate on tap instead of opening a pop-up; Deep dive shows only back / forward arrows with a position counter; Contributions and Realised P&amp;L get card-style summaries and stacked rows instead of wide tables.</b></li><li><b>v12.2 (mobile): Portfolio redesigned like the Groww app — underline tab strip (Holdings, Performance, Wealth plan, Deep dive, Realised P&amp;L, Contributions), ALL / STOCKS / MUTUAL FUNDS pills, a holdings summary card (value, 1D returns, total returns, invested) with hide-values, Performance and options buttons, a Sort sheet, a Current (Invested) / 1D returns / Total returns / Market price switch, and flat rows with name, share count, trend line and value. Web layout unchanged.</b></li><li><b>v12.1: MF&STOCK LEDGER is now parsed in both standard and dashboard-export workbooks; sheet-name matching and monthly/pivot layout detection are more tolerant, including transposed pivots.</b></li><li><b>v12.0: Invest page places Insights &amp; Analysis beside Total investment by FY in a balanced two-column row to remove the unused gap. Portfolio pre-fills NSE.BO for National Stock Exchange of India stock IDs.</b></li><li><b>v11.9: Portfolio recognises National Stock Exchange of India as Yahoo Finance ID NSE.BO; MF&amp;Stock Ledger month-wise parser now handles pivot labels in shifted columns and standard month-summary tables.</b></li><li><b>v11.8: Faster app unlock — the lock screen closes the moment your fingerprint / PIN is accepted, the biometric prompt opens straight away, and the workbook now opens behind the lock screen using a cached key, so data is ready when you unlock. Invest (web): Total investment by FY now sits where Analysis was, and Analysis spans the full width.</b></li><li><b>v11.7: Invest now shows the MF&amp;Stock Ledger sheet — month-wise investing split into one-time and autopay, stock vs mutual fund, a monthly / total-so-far chart and tap-to-open months with the individual payments. “Things to review” (loan and allocation checks) was removed from Invest, its allocation warning now appears in Analysis, and the Analysis “you invest a month” line was replaced by ledger insights. Mobile: pull down at the top of a page to refresh the workbook, an offline banner, and a touch-friendly month list.</b></li><li><b>v11.2: App lock — set a 4 or 6 digit PIN (footer: 🔒 App lock) with optional fingerprint / face unlock; once unlocked the saved Excel password is used automatically on mobile. Excel studio: formula cells are locked (green, read-only), empty rows, columns and cells are hidden, new sheet and column headers. Calendar footer is always scrollable clear of the bottom bar.</b></li><li><b>v11.6: Sale proceeds remain available until a purchase is explicitly assigned to “Available sale funds”. New stock / MF purchases ask for External funds or Available sale funds, validate the available balance, and record the funding source in the Dashboard Entries worksheet.</b></li><li><b>v11.1: Mobile PWA: fixed the large blank gap above the footer on Overview, Invest, Portfolio, Calendar and Loans, and the blank space at the top of Guides and Excel (the hidden Calendar section was still taking up room). Funds available from stock / MF sales are now shown in Overview next to assets, as an “Assets by type” row, and in the Net worth details; they were already added to net worth.</b></li><li><b>v11.0: Mobile PWA content-height and tab rendering fixes; combined figures appear only in the top KPI strip. Mobile Guides and Excel navigation works before workbook data is ready, with visible empty/error states. v10.8: Calendar and Guides now render on demand with visible fallback messages if workbook data or rendering fails; mobile section layout uses content-driven height and a single bottom-nav clearance; encrypted workbook password is cached only in sessionStorage for the current app session and is cleared when rejected.</b></li><li><b>v10.7: removed excessive mobile whitespace after short sections and around the footer; Realised P&amp;L KPIs and total row now combine the P&amp;L worksheet with Sales Transaction Log. Sales-log tax estimate is 30% and after-tax amount is 70%; combined return uses total cost basis.</b></li><li><b>v10.5: Portfolio Realised P&L tab now includes a chronological Stock & Mutual Fund sales transaction log with units, average cost, sale price, cost basis, proceeds and realised P&L totals. v10.4: fully sold holdings (zero remaining units) are hidden from the portfolio holdings list; recorded sales are applied once to the authoritative Stock & MF Tracking sheet, reducing units and invested cost while retaining the Sales Ledger audit trail. v10.3: all-time MF / stock contribution table with category, units, this-month and cumulative totals; Excel formula cells highlighted; calendar mobile footer safe-area spacing reinforced. v10.2: sale ledger for stocks and mutual funds; sale proceeds appear as available funds, remaining units and cost basis update immediately, realised P/L uses average cost, Sales Ledger is included in workbook export and cloud backup; Excel Studio redesigned; contribution tab includes holding-wise MF / stock table; calendar mobile footer and scroll spacing improved.</b></li><li><b>v10.1 (mobile): portfolio price timestamps use dd/mm/yy and 24-hour time when available; price/return figures have stronger contrast; right-side values expand details below; the mini graph toggles an intraday graph with day change stats without opening holding details. Calendar planner spacing and bottom text wrapping fixed.</b></li><li><b>v10.0: added an interactive Excel Sheet workspace with view/edit modes for every worksheet, cell search and Excel export/apply; portfolio mini-graphs now prioritize the latest trading session; mobile price tap cycles Price/NAV, Day % and Day amount change, with last-updated timestamp and expandable search beside sorting.</b></li><li><b>v9.5 (mobile): drill-down charts are donuts with a tappable legend and no axis labels; tabs and cards expand in place below instead of opening a page; selected bottom-bar label always readable; Guide rows cleaned up.</b></li><li><b>v9.4: mobile: net worth pie on Overview, Invest purpose table hidden, card-deck swipe no longer changes sections, detail views open as full pages (swipe right to go back), minimal Guide. Light theme text contrast and dialog borders improved on web and mobile.</b></li><li><b>v9.3: Contributions is now a tab beside Realised P&amp;L on web and mobile. Mobile: Overview and Invest home pages show Net worth / Total current investment, with the other figures in a scrollable chip bar; holdings header removed with filters and refresh on one line; Realised P&amp;L explains when the loaded workbook has no P&amp;L sheet.</b></li><li><b>v9.2 (mobile): swipeable bottom menu with every section; Overview &quot;Where each month goes&quot; and Invest values (expected growth, purpose table) always expanded; Portfolio: Groww-style holdings list with mini trend graph and tap-to-expand details, Contributions moved to the top tab bar, extra plus button removed (floating Add kept); Realised P&amp;L fixed (tab was hidden by a layout bug) and P&amp;L sheet detection made tolerant.</b></li><li><b>v9.1: minimal mobile layout (phones only). Four-tab bottom bar with a More sheet, compact app bar, summary rows and collapsible sections that open details on tap, and a calendar and footer spacing fix. Desktop unchanged.</b></li><li><b>v8.6: Realised P&amp;L now reads from the dedicated P&amp;L worksheet with automatic header detection. Calendar KPI row displays all five metrics on one line on desktop. Top navigation typography, sizing and spacing refined.<br><b>v8.5 realised P&amp;L rendering fix:</b> uses fixed A28:K33 cell mapping, reads cached/formatted cell values, and refreshes the report when the Realised P&amp;L tab is opened.<br><b>v8.4 realised P&amp;L workbook fix:</b> reads A28:K33 directly from the Stock &amp; MF Tracking worksheet cells, including cached Excel formula results; updates the visible app version to 8.4.<br><b>v8.3 interface refinements:</b></b> calendar planner actions stay in one horizontal toolbar; improved light-theme text contrast; added sidebar/top-bar navigation toggle; Realised P&amp;L now reads the explicit A28:K33 report block with robust header and formatted-value handling.<br><b>v8.2 loan and realised P&amp;L fixes:</b> Master file Current Balance is used for all loan accounts; Home Loan-Pradeep Kumar is classified as the main Home Loan and excluded from Other Loans; Realised P&amp;L reads the A26:K33 cells directly and formats returns correctly; dark-theme card artwork corner outlines removed.<br><b>v8.1 loan and portfolio tabs:</b> Overview now shows total outstanding loans; Home Loan Insurance is treated as a separate loan account, not the Home Loan Transaction account; Realised P&amp;L has its own Portfolio tab beside Deep dive.<br><b>v8.0 loan overview:</b> added an Existing Loans count and click-through summary on Overview; Loans now lists additional Type = Loan accounts from Master file, including sanction amount, outstanding, monthly deduction and expected completion.</li><li><b>v7.9 calendar and mobile polish:</b> month progress bar, swipe left/right to change month, month slide animation, colour-dot day cells with the selected day shown right under the calendar, swipeable KPI rail and card-style planner on phones, haptic taps, update-ready toast, lighter glass effects, PageUp/PageDown month shortcuts on desktop, tabular figures, stronger focus rings.</li><li><b>v7.8 portfolio backlog integration:</b> Portfolio now reads manual MF / Stock backlog rows from Dashboard Entries / Investment Log, while skipping dashboard-exported rows already reflected in Stock &amp; MF Tracking. Manual log entries remain read-only and are never written into the holdings tracker; dashboard-entered purchases still update the tracker on export. Holdings are scanned dynamically beyond the original fixed row range.</li><li><b>v7.2 customization and loan clarity:</b> added Slow / Medium / Fast animation speed; calendar Alerts button explains due and overdue items and lets you mark a completed payment as done; removed Projected corpus and duplicate loan KPI cards from Loans; consolidated outstanding, interest paid and MaxGain savings into Home Loan at a Glance.</li><li><b>Loan and calendar refinements v7.1:</b> Project corpus moved beside the FY chart; Home Loan at a Glance removes redundant start-year tiles and consolidates lender and loan facts; Principal and Interest now open separate FY and month-wise drill-downs; month-only loan tables can supply FY totals; calendar uses the right-side space for upcoming items.</li><li><b>Minimal layout v7.0:</b> top bar now uses icons (open workbook, refresh, auto-refresh, hide values, install, cloud); workbook name and last-update time moved to the footer; removed the NeoPOP X banner; added an About section.</li><li><b>Loans v7.0:</b> Principal vs interest drill-down is sorted latest financial year first, shows a month-wise breakup per FY when the sheet has monthly rows, and a new EMI &amp; prepayment planner shows remaining interest and the saving from an extra monthly amount.</li><li><b>Help v7.0:</b> detailed How to use guide and a downloadable demo workbook with random figures.</li><li><b>Customize simplification v6.4:</b> removed the in-drawer colour-theme gallery and home-screen/drill-down chart configuration panels; retained the home-screen chart color palette selector. Added selectable lift-and-glow, soft-bounce, 3D-tilt and glow-pulse hover effects with reduced-motion support.</li><li><b>Cloud backup reliability v6.3:</b> clearer Google Drive network/CORS and HTTP permission diagnostics; corrected multipart CRLF framing for cloud uploads. Existing backups are not deleted or migrated by this update.</li><li><b>Mobile Portfolio v6.2:</b> redesigned the Portfolio navigation into four working sections—Holdings, Performance, Wealth plan and Deep dive—with a cleaner Grow-inspired mobile layout, refined holding cards, smoother tab transitions, improved touch scrolling and safer-area spacing. Existing workbook data, calculations, quote sources and investment workflows are retained.</li><li><b>Mobile PWA v6.1:</b> Portfolio summary now follows the selected Mutual Fund / Stock filter; Google Drive restore offers a clear local-master overwrite option; mobile password entry and light-theme navigation are easier to read and use.</li><li><b>Private Google Drive backups:</b> all new cloud backups are saved in Google Drive’s hidden app-data area, not a visible My Drive folder; restore still checks older visible backups for compatibility.</li><li><b>Calendar export sync:</b> remembers the calendar snapshot already exported for this workbook, hides the redundant “Sync current calendar entries” action when nothing has changed, and only reports calendar rows as newly synchronized when the calendar has changed.</li><li><b>Theme and page stability:</b> fixed theme changes so the active dashboard page stays visible; the top-right picker and the in-Customize theme gallery share one saved theme state.</li><li><b>Customization drawer:</b> corrected the floating side panel, added a dimmed backdrop and independent scrolling, and stopped saved chart/hover preferences from being reset at startup.</li><li><b>Credit-card wallet:</b> stabilized the 3D card deck viewport and responsive card geometry across wallet page transitions and screen sizes.</li><li><b>Theme picker restored:</b> choose Light, Dark, Midnight, Ocean, Forest, Sunset, Violet, Rose, Sand, Sky or Mint from the top-right corner; the selection is saved on this device.</li><li><b>Changelog readability:</b> the changelog panel now uses a solid theme-aware surface, so text remains readable over the dashboard background in dark and light themes.</li><li><b>Quick user instructions:</b> a new “How to use” link in the footer opens the existing Guides section.</li><li><b>Investment entry editing:</b> unexported Stock / MF entries can be edited from “Excel &amp; changes”; date, units, price, amount and bank-ledger choice are updated together.</li><li><b>Workbook workflow:</b> dashboard investment changes remain staged in this browser until you export the updated master Excel workbook and replace/reload your master file.</li></ul><p class="mut">Previously exported entries should be edited in Excel, then the saved workbook should be reloaded in the dashboard. Direct, automatic write-back to an open Excel file is not enabled.</p></div></div>
+ <footer class="appfoot"><span class="chip" id="file" title="Current workbook and last update time">No workbook</span><span class="ver" id="appVer" title="Application version">Version 18.0</span><span>Finance Dashboard · updated 23 Dec 2026, 16:25 IST · v18.0</span><span class="dotsep">•</span><span>Your entries are saved in this browser</span><button type="button" class="changelog-link" id="openGuideLink">How to use</button><button type="button" class="changelog-link" id="openAppLock">🔒 App lock</button><button type="button" class="changelog-link" id="openChangelog">▤ Changelog</button><button type="button" class="changelog-link" id="openAbout">ⓘ About</button></footer>
+<div class="changelog-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div class="changelog-box"><div class="changelog-head"><div><h2 id="aboutTitle">About this app</h2><p class="mut">Finance Dashboard · Version 18.0</p></div><button type="button" class="btn sm" id="closeAbout" aria-label="Close about">✕</button></div><div class="v7use"><p><b>Author:</b> Pradeep Kumar</p><p>This dashboard was created with the help of AI, strictly for the author’s personal use. It is not financial advice, not a commercial product and not offered as a service.</p><p>Your workbook is read in your own browser. Figures and projections are only as accurate as the data you enter, so please verify important numbers with your bank, broker or fund house.</p></div></div></div>
+<div class="changelog-backdrop" id="changelogModal" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div class="changelog-box"><div class="changelog-head"><div><h2 id="changelogTitle">Version 18.0 · Changelog</h2><p class="mut">Last modified: 23 Dec 2026, 16:25 IST · changes included in this release</p></div><button type="button" class="btn sm" id="closeChangelog" aria-label="Close changelog">✕</button></div><ul><li><b>23 Dec 2026, 16:25 IST (update v18.0): (1) Complete visual &amp; motion overhaul (Atelier Motion) — elevated light/dark architectural surfaces with subtle inner highlights, directional hero gradients with diagonal sheen, frosted sticky top bar &amp; floating mobile dock, time-aware greeting, scroll progress hairline, View Transitions API page switching, staggered IntersectionObserver card reveals, desktop pointer spotlight, tactile press ripples, smooth privacy blur, and a Command Palette (Ctrl/⌘+K or top-bar Jump button). (2) Full Reminders Center &amp; native Android notifications — top-bar bell with live overdue/due-today badge, custom reminders CRUD (date, time, amount, category, repeat, notes, snooze, complete), customizable Calendar due-date auto-reminders (time, 7/3/1/0-day leads, overdue nudge), high-priority Android notification channel (money_reminders) with Mark paid / Snooze 1 day notification shade actions, custom status-bar ₹ bell icon, and a 2-second Test alert button.</b></li><li><b>23 Dec 2026, 12:44 IST (update v17.2): (1) Fixed Android status bar overlap — the native app now applies exact WindowInsets padding (status bar, camera cutouts, gesture bar) on all WebView versions and dynamically syncs system bar background colors &amp; icon contrast with the active theme via MoneyNative. (2) Fixed Google Sign-In Error 400: origin_mismatch in the Android APK — native sign-in now launches the system browser with the HTTPS OAuth relay (oauth-callback.html → com.pradeep.money://oauth) and verifies CSRF state before saving the token.</b></li><li><b>23 Dec 2026, 12:08 IST (update v17.1): (1) Fixed Sales Ledger rows not appearing in the dashboard — sheet lookup is now case/whitespace-insensitive, header scanning tolerates blank or title rows above headers (plus A–K positional fallback), comma/₹ formatted numbers like &quot;19,237&quot; parse correctly, DD-MM-YYYY dates (e.g. 21-12-2026) and rich data-type objects are handled safely, and blank proceeds / P&amp;L auto-calculate. (2) Added a &quot;Previous sale (log only)&quot; mode in the Sell dialog and a &quot;＋ Add previous sale&quot; button in the Sales transaction log so historical sales can be added directly without deducting current holdings.</b></li><li><b>23 Dec 2026, 09:47 IST (update v17.0): (1) KPI Command Center upgrade — added live 6-metric executive snapshot strip (Net worth, Portfolio, Savings rate, Plan execution, Card utilization, Sales funds), 4-metric Financial Health Benchmarks card, monthly Sales proceeds tile, Calendar plan execution &amp; sales breakup, CSV export, and fixed ReferenceError: kpiRender. (2) Fixed sales updates in web dashboard — resolved uncaught ReferenceError: toast, restored desktop Sell button, Sales summary &amp; history visibility, merged workbook + local SALES on load, synced sales across Overview/Invest/Portfolio/KPIs, adjusted workbook comparison, and added undo for unexported sales. (3) Merged Loans &amp; Credit Cards into one unified Loans &amp; Cards section with a combined Liabilities Hero, split bar, monthly debt outflow, and All / Loans / Credit Cards filter pills. (4) Improved PWA — updated manifest.webmanifest with matching theme/background colors, launch_handler &amp; 5 quick-action shortcuts; upgraded sw.js to v17.0 with lean core precache, reliable HTML diff detection, offline fallback page, ignoreSearch shortcut support &amp; GET_VERSION messaging; added URL hash routing; replaced iOS install alert() with a clean sheet; removed duplicate update toast.</b></li><li><b>9 Dec 2026, 10:00 IST (update v16.9): Android app integration (Capacitor). Exporting the updated Excel (and any other download) now opens the Android share sheet, because files cannot be downloaded from a WebView. Fingerprint / face unlock for the app lock uses the native biometric prompt (the web fingerprint method does not work inside the WebView). Due-date reminders: a Workbook setting schedules a notification the day before and on the due date for unpaid calendar items. Light haptic feedback on ticks, Mark paid and switches. Status-bar icons follow the app theme. Safe-area spacing uses Capacitor’s inset variables with the standard env() as fallback. Everything is a no-op in a normal browser and when a plugin is not installed.</b></li><li><b>8 Dec 2026, 10:00 IST (update v16.8): Phone redesign, build B. Plan: the month grid is replaced by a scrolling day strip with an agenda for the chosen day (due today, overdue, later this month), a progress bar, and your animated tick on every row (it uses the planner’s own handler, so paid amounts, the log and alerts stay in step); Show full month brings the old grid back. Cards: the summary header is compact, the overdue banner is hidden (the dues list below has it) and the cards come first. Desktop is unchanged.</b></li><li><b>7 Dec 2026, 18:00 IST (update v16.7): Phone redesign, build A. Home: net worth, then a Today list (items due in the next few days with a Mark paid button, card utilisation, biggest mover), a This month ring (paid vs planned from the calendar), quick actions (Purchase, Mark paid, Sell), and a Show more details toggle that holds the older cards. Invest: tapping a holding opens a bottom sheet with today’s price chart, invested/current/returns, the sales-fund vs external split, Add purchase and Sell, and a link to the full details. Desktop is unchanged.</b></li><li><b>7 Dec 2026, 10:00 IST (update v16.6): App shell. On phones every dialog (About, changelog, usage, calendar alerts, app lock) is now a bottom sheet with a grab handle, the same corners as the existing sheets, and swipe-down to close; the Android back button and the swipe use the same close routine. A reusable FD.sheet component, skeleton loaders and a shared empty state are in place for the page redesigns. Profile and Calendar cards no longer touch the screen edges. The Monthly KPIs page shows a skeleton while loading and the shared empty state when there are no purchases.</b></li><li><b>6 Dec 2026, 16:00 IST (update v16.5): Design tokens and older-WebView support. One token set (type scale, spacing, radius, motion, touch size, colour roles that alias the existing theme variables) now drives the newer components. Digits use tabular figures everywhere, and phones use one font family for text and numbers. For older Android WebViews: tints that use color-mix() (about 420 in the app) are converted to plain rgba() colours when the WebView lacks it, and AbortSignal.timeout (used for quote fetching) is provided when missing. Nothing changes on current WebViews.</b></li><li><b>6 Dec 2026, 11:00 IST (update v16.4): Android quick fixes. Fonts (Figtree, Geist, Geist Mono, Sora) are now bundled in the file, so text no longer falls back to a serif face on phones. On phones: the bottom bar fits all five items (stray chevron removed), page titles are no longer cut off (theme dropdown hidden; use the lamp or Profile), buttons and tabs are at least 44 px, text is at least 12 px, Overview drops the duplicate donut and the 01–06 numbering, insight chips scroll in one row, Cards shows a compact header with a swipeable summary strip, and the layout respects the status bar and gesture bar. The Android back button now closes sheets, then returns to the previous page, and exits only from the first page. Heights use 100dvh with a fallback for older WebViews.</b></li><li><b>5 Dec 2026, 17:00 IST (update v16.3): Speed. The XLSX and Chart.js libraries (about 800 KB of JavaScript) are now parsed only when first needed instead of at start-up. The animation-speed observer no longer scans every animation on every page change at normal speed. The count-up numbers animate at most 24 figures per page (was 150) in 0.7 s and no longer force a layout per figure. Chart widgets are rebuilt only when their data changed. Off-screen holding rows are skipped by the renderer, and the CSS is minified. Look and behaviour are unchanged.</b></li><li><b>5 Dec 2026, 13:00 IST (update v16.2): (1) Removed the empty net-worth trend chart from Overview; the net-worth bridge now spans the page. (2) Removed the Executive Performance Scorecard from Portfolio &gt; Performance. (3) Activity &gt; Contributions: a Month filter on “Holding-wise contribution” shows any single month’s purchases per holding, split by sales fund and external source. (4) Monthly KPIs rebuilt around charts: side-by-side bars per month for sales funds vs external source, mutual funds vs stocks, and calendar planned vs paid; click any month for a breakup by category, funding source and holding. (5) Navigation merged from 10 items to 5 sections: Overview, Invest (Investing, Portfolio), Liabilities (Loans, Cards), Plan (Calendar, Monthly KPIs) and Workbook (Excel sheet, Guides, Profile), with a sliding section tab bar. All pages are unchanged underneath.</b></li><li><b>4 Dec 2026, 21:30 IST (update v16.0): Insights layer. Overview: net-worth trend (one point is saved per day you open the app) with 1M/6M/1Y/All range and a crosshair tooltip; a net-worth bridge showing assets added and liabilities subtracted; dismissible smart-insight chips (card utilisation above 30%, SIPs due within 3 days, biggest mover, concentration). Portfolio &gt; Performance: holdings treemap coloured by today’s change, allocation donut, and monthly contributions split by funding source.  Fix: Portfolio tab subtitles were hidden on narrower windows. Charts honour the hide-values eye and reduced motion.</b></li><li><b>4 Dec 2026, 15:00 IST (update 16 · v15.9): (1) New KPIs page in the side menu (and the phone bottom bar). Pick a month by dragging the month track, with the arrows, or by tapping the columns: Folding KPI Columns animate Consumed (Calendar paid / invested), Sales fund, External and Invested. Below are Stocks / Mutual funds / Total cards, a Funding source split for the month, a Contribution-by-holding table (entries, units, this month, sales fund, external, all-time and a share bar) and a month-by-month table. (2) Tap “Stocks this month” or “Mutual funds this month” (KPIs page and Portfolio → Activity → Contributions) to filter the holding table below; tap again, or the Total card, to clear. (3) Activity → Contributions holding list is now a real table with a Share column instead of stacked cards. (4) The day / evening pull-cord lamp now hangs beside the profile avatar in the top bar.</b></li><li><b>4 Dec 2026, 13:00 IST (update 15 · v15.8): Profile &amp; settings redesigned to a minimal look: flat single column, small section labels, hairline rows and quiet outline buttons. Removed duplicates: the Open / Reload / App lock buttons in the header, the extra “Change PIN” row, the repeated App lock and Experience links in Help, and the repeated workbook name.</b></li><li><b>4 Dec 2026, 12:00 IST (update 14 · v15.7): (1) Portfolio: Latest price / NAV, Day change and Day amount no longer show under every holding; they appear when the holding name is tapped (web and phone). (2) Activity: the three contribution cards now sit on one line. (3) Activity: more space at both sides of the holding-wise list and totals; the “Added this month” name chips are removed. (4) Calendar: the selected item has an animated tick box that fills the planned amount (untick clears it).</b></li><li><b>4 Dec 2026, 10:00 IST (update 13 · v15.6): (1) Fixed: on web Portfolio the Realised P&amp;L / Contributions switch was hidden behind the tab bar (the redesigned bar had lost its sticky positioning). (2) Calendar: “Coming up” now only lists as many entries as fit the height of the calendar; “Show all” opens a scrollable list inside the same height. (3) Profile: “Live quote feed &amp; Worker URL” is a compact collapsible card (heading plus a one-line status, details open on click). (4) Cards: the 3D deck now sits beside “Upcoming Dues &amp; Settlement Priority”, the selected-card details run horizontally across the full width below, and the Card Wallet / Ledger / Planner tab bar is redesigned to span the page with a sliding highlight and smoother page transitions.</b></li><li><b>3 Dec 2026, 16:30 IST (update 12 · v15.5): Web Portfolio. (1) Activity (Realised P&amp;L and Contributions) now uses the full page width, with Realised P&amp;L and the sales log as proper tables on wide screens. (2) Contributions has a new “Contribution by funding source” section that splits every purchase into Available sales fund and External source (totals, share, this month, by Stocks / Mutual funds), and the holding-wise and month-wise tables gain the same two columns. (3) The Holdings / Performance / Wealth plan / Activity bar is redesigned: one rounded bar, icon tiles, equal-width tabs and a sliding highlight. (4) Every column in the holdings list now sorts: click a header to sort, click again to flip ascending / descending (arrow shows the direction); missing values always sit last. (5) The graph that opens under a holding shows the price, change vs previous close and time as you move the mouse (or finger) along it, with a guide line and dot.</b></li><li><b>3 Dec 2026, 15:10 IST (update 11 · v15.4): Web Portfolio holdings list now spans the full page with more detail on every row: trend, price / NAV, average cost, invested, current value, day change, total returns and allocation. Column headers sort the list (Holding, Current value, Total returns) and a totals row sits at the bottom. The top bar and summary are unchanged; phones keep the compact list.</b></li><li><b>3 Dec 2026, 14:05 IST (update 10 · v15.3): The new minimal Portfolio now also works on the web dashboard: one summary block, pills under it, four tabs (Holdings, Performance, Wealth plan, Activity), compact rows, Show all after 10 holdings and the ⋮ menu. Credit cards now read only the current month’s rows from the Credit Cards sheet (it falls back to the latest earlier month if the month is missing), and the month is shown next to the card overview. The amount paid by you (Total Amount paid, column N) is added to the Calendar as a “Card Payment” entry for each card, with the planned amount taken from “To pay by me”.</b></li><li><b>3 Dec 2026, 13:05 IST (update 9 · v15.2): Phone Portfolio is cleaner. The top is one summary block (value, today’s move, invested and returns; the ticker strip, eye and chart buttons are gone) and the filter pills sit under it in plain sentence case. Tabs are now Holdings, Performance, Wealth plan and Activity: Activity holds Realised P&amp;L and Contributions behind a two-way switch, and Deep dive opens from a holding (Open deep dive). Holdings show a one-line name, a smaller trend line and compact values (₹4.23L, ₹1.24Cr, no paise); only gains and losses are coloured. An open holding shows Invested, Current value, Profit/loss and Avg cost, with the rest under More details. The list shows your top 10 with Show all. The floating Add button is replaced by Add purchase in the ⋮ menu on this page. Web layout is unchanged.</b></li><li><b>3 Dec 2026, 09:55 IST (update 8 · v15.1): Scroll-progress bar removed (web and phone). Day/evening theme now switches with a pull-cord lamp at the top centre (pull the cord, or use Enter on the lamp). Desktop sidebar is collapsible with a sliding highlight and tooltips. Phones: smooth direction-aware page transitions, springy bottom bar, lighter rendering (no blur layers), haptic taps, pull-down-to-refresh and an offline notice.</b></li><li><b>2 Dec 2026 (update 7): The workbook is now one sheet — Realised P&amp;L, Sales Ledger and Dashboard Entries are read from and saved to the tables under the holdings on Stock &amp; MF Tracking (older multi-sheet files still open). New holdings can use any of the 20 spare rows. The KPI section is removed. The portfolio deep dive shows the holding’s contribution (totals, recent entries, month-wise), and tapping a stock or fund name in Portfolio opens its recent contribution below it (inside the card on phones). Moving between bottom-bar pages on phones no longer animates. Downloaded workbooks are named “Finance dashboard_dd-mm-yy_hh-mm.xlsx”. Also fixed: adding or editing a holding no longer writes the investment amount into the Type column.</b></li><li><b>2 Dec 2026 (update 6): Layout editor can now delete a block (🗑) and restore it from the “Deleted blocks” list in the editor bar; “Reset page” and “Reset all” also bring blocks back. Confetti removed when a target is completed (the small target-met message stays). Calendar dates use the Elastic Sub-Grid hover: the hovered day’s column and row stretch and its hidden tasks fade in (desktop; on phones tap a day to see its tasks). Coming up shows four tasks with Show all / Show less below. The dark-theme animated background is removed on phones. On phones, swipe left or right to move through the bottom bar; on pages with tabs (Portfolio, Cards) scroll until the tab bar is pinned under the top bar, then swipe to change tab. Android app: Chart.js, SheetJS and the data-label plugin are now built into this file, exports open the Android share sheet, and the install button is hidden inside the app, so replacing index.html in the APK is enough.</b></li><li><b>1 Dec 2026 (update 5): Edit page layout. Use the layout button in the top bar (or Profile → View → Page layout → Edit) to resize and reorder the blocks on Overview, Invest, Loans, Cards, Portfolio and Calendar. Drag a block’s corner or pick ¼, ⅓, ½, ⅔, ¾ or Full width; use the arrows to move it earlier or later. Changes save on this device automatically. “Reset page” and “Reset all” bring back the original layout. On phones (one column) only the order can be changed.</b></li><li><b>1 Dec 2026 (update 4): Guides rows now run the full page width with balance, monthly deduction and maturity / loan amount shown on each row, and an open row uses two columns (guidance and plan on the left, figures and Master file details on the right). The Net worth tile on Overview now has Assets and Liabilities bars; tap one to expand its breakdown by type. The Total current investment tile on Invest has a short summary and bars by purpose; tap a purpose to see its holdings.</b></li><li><b>1 Dec 2026 (update 3): Guides is now an index list. Each guide is one row; hover it (or focus it with the keyboard) to preview it open, tap or click to keep it open, and click again or press Esc to close. Other rows dim while one is open. Overview and Invest show their key figures (monthly plan, home loan repaid, take-home, projected maturity and so on) in the same kind of list; open a row for details and its “See full breakdown” button.</b></li><li><b>1 Dec 2026 (update 2): Calendar: the table below the checklist is hidden; tap a checklist item to show just its entry (tap again to hide it), on web and mobile. How-to guides and Profile now pack their cards in columns so no blank gaps are left, and other pages fill gaps where they can. The top-right profile button and the Profile header show a default avatar, and Profile → View → Profile photo lets you upload your own picture (kept on this device only) or reset it. The Sky theme now uses the Layered Waves background.</b></li><li><b>1 Dec 2026: The old right-edge scroller and the Tracing Beam are gone. A Crate Scroll Progress bar (rolling vinyl disc, jump-to-section ticks, back-to-top button) now sits at the bottom of the screen. The Calendar gets an animated Checklist: each payment or investment shows a ring that closes with a tick once it is fully paid, a progress bar fills as you go, and a Done stamp pops at 100%. Tap a checklist row to jump to its line in the table.</b></li><li><b>1 Dec 2026: The page scrollbar on the right is replaced by a Tracing Beam: a thin line with a glowing gradient that follows how far down the page you are. It does not take clicks, hides when the page does not scroll, and the glow is switched off when your device asks for reduced motion.</b></li><li><b>30 Nov 2026: Signing in with Google now shows the account holder’s name in Profile (with the email beside it in the cloud backup dialog) and a default avatar replaces the ₹ badge. The page scrollbar on the right is hidden; scrolling works as before. Note: you will be asked to approve the extra “see your name” permission the next time you sign in.</b></li><li><b>30 Nov 2026: Menu moved to the left and Profile removed from it (use the profile icon at the top right). Top bar: Install and Profile swapped, Experience removed (it is in Profile). Profile: Workbook and Excel file information merged into one card, Help &amp; about moved to the bottom. Cards: the 3D deck is replaced by a looping Coverflow you swipe or drag, with the front card ringed.</b></li><li><b>v15.0: Fixed Portfolio → Wealth plan → Investing Channel Mix. The drill-down (“Investments identified in bank ledger”) now reads the MF&amp;Stock Ledger sheet, so MF Autopay, OT MF Buy, Stock Autopay and OT Stock buy show their real amounts and percentages instead of ₹0, and opening a bar lists the month-wise payments. The donut now sits centred in a taller card, with amount labels outside the ring (the small SIP slice no longer overlaps) and a legend showing amount and share.</b></li><li><b>v14.8: Calendar entries now follow renamed items. If the Calendar Entries sheet (or amounts saved on this device) use an old item name such as “Mutual Funds-Pradeep Kumar” and the Master file now says “Mutual Funds”, they are matched to the current item, so Mutual Funds, Home Loan, Home Loan Insurance and Auto Loan no longer show as pending.</b></li><li><b>v14.7: Calendar now follows the workbook’s “Calendar Entries” sheet more closely. For each month and item, an entry missing here is filled in, and if both have an amount the one saved later wins (the sheet’s “Last updated” against your last edit on this device). A note under Pending this month says how many entries were loaded, updated or already matched, or why nothing could be loaded.</b></li><li><b>v14.6: Portfolio now shows when prices were last updated, with the date and time, how long ago it was and how many holdings refreshed. It is remembered on the device, so it is still shown after you reopen the app or when saved prices are used.</b></li><li><b>v14.5: Funds from sales now show the full calculation: received from sales minus the amount used to buy MF / stock = available. The breakdown appears in Portfolio under Funds available from sales and in the Overview Assets drill-down (Funds available).</b></li><li><b>v14.4: Calendar paid / invested amounts are now read from the workbook’s “Calendar Entries” sheet when you open it. Any month and item this device does not already have is filled in from the sheet, so Mutual funds and other entries no longer show as pending on a device that never saw them. Amounts already on this device are never overwritten, and an entry you clear here stays cleared.</b></li><li><b>v14.3: Web Portfolio holdings table redesigned to be minimal. Each holding shows its name with type, units and average cost underneath (the separate Units / Avg cost columns are gone). Columns are now Instrument, Price with day change %, Day change (click the header to switch to Current value), Invested, P/L and today’s trend. The trend graph shows today’s movement, or the last business day’s with its date when the market is closed. Yahoo ID / scheme code and display name moved behind the ✎ button on each row.</b></li><li><b>v14.2: (1) Fixed: today’s price graph colour now follows the day change against the previous close, green for a gain and red for a loss, in the mobile list, the mobile detail graph and the web Trend column. The intraday line now starts at the previous close, so a gap-down is drawn as a fall. (2) Fixed: the selected option in the web segmented controls (All / Active / Closed…) was invisible. (3) The floating ₹ button on phones tucks away while you scroll down so it no longer covers values.</b></li><li><b>v14.1: (1) Fixed: pages did not scroll in the mobile PWA (caused by the pull-to-refresh guard added in v14.0). (2) Fixed: the bottom-bar selection highlight is now centred on the active tab. (3) Portfolio graphs: the MF / stock list graphs (mobile PWA) and the Trend graphs (web) now show the current day only: today’s intraday movement for stocks, and the latest NAV against the previous NAV for funds. Day / Month / Year ranges are explored in Deep dive and the trend expander. Long price history is loaded separately so the ranges still work. (4) New: “Try with demo sheet” on the start screen loads a complete fictional workbook (holdings, ledger, loans, cards, P&amp;L, calendar) and selects it automatically on web and mobile. (5) Mobile PWA polish.</b></li><li><b>v14.0: (1) Web dashboard: main page is wider (up to 1480 px), cards, headers and footer refined, and the stray shadow on the right edge removed. (2) Digit animation on the web dashboard rewritten: numbers now count up in place exactly like the mobile app, with no ghost or doubled digits. (3) Mobile PWA: pulling down to refresh no longer brings back the lock screen / password. The app stays unlocked across a refresh while you are using it, the pull-down refresh updates live prices without reloading the page, and the native browser reload is disabled. The app also no longer reloads itself after an update; a “New version ready” prompt appears instead. (4) Mobile PWA speed: instant launch from the saved copy with silent background update, fonts load without blocking the first paint and are cached for offline, lighter animations and effects on phones, faster taps and a cleaner look. The floating ✦ button on phones moved into the footer (✦ Experience).</b></li><li><b>v13.2: fixed Mutual Fund NAVs that stayed old (Parag Parikh Flexi Cap and others). NAV is now read from several sources in turn — mfapi.in, then the official AMFI NAV file, and your Yahoo ID if one is set — and the newest NAV date wins, so a source that lags or is unreachable no longer leaves an old price. The Price diagnostics table shows the source and NAV date used, and a warning appears if the newest NAV found is more than 5 days old. The day change is now measured against the NAV before the one shown.</b></li><li><b>v13.1 (mobile PWA): fixed the bottom-bar icons that disappeared when a tab was selected (the v13.0 style hid the icon layer); selected tabs now show a bold icon on a soft pill and the missing Excel icon is added. Layout and design reworked in the style of the Groww app: white full-width sections split by thin grey bands, bold balances, a flat bottom bar, outlined filter pills, underline Portfolio tabs and a clean app bar. Same content, tabs and features; the web dashboard is unchanged.</b></li><li><b>v13.0: complete visual overhaul of the web dashboard and the mobile PWA with the same tabs, data and features. New “Passbook” look: solid, flat surfaces instead of blur effects (noticeably smoother and faster), a sliding tab indicator, a floating bottom dock on phones, refined cards, headers, tables and dialogs, and springy press / page-transition animations that respect “reduce motion”. The app-lock screen is redesigned with a light theme, a pulsing logo, animated keypad, padlock that unlocks on success, and a matching light PIN-setup sheet.</b></li><li><b>v12.12: quotes are rejected if Yahoo returns a different ticker or a non-INR currency (the next ID is tried instead); stocks are fetched 3 at a time to avoid Yahoo rate limits; a “Price diagnostics” table in Live quote feed shows each holding’s sheet ID, ticker used, price and status, with a ⚠ count on the panel title.</b></li><li><b>v12.11: Stock &amp; MF Tracking now reads the “Best Yahoo ID” (column J) and “BSE Alternative” (column K) headers. The best ID is tried first and the BSE alternative is used automatically if Yahoo has no price for it. The older “BSE Code-…, Yahoo finance Price ID-…” text still works.</b></li><li><b>v12.10: the default Yahoo ID for National Stock Exchange of India is now 544937.BO (BSE code; the stock is BSE-listed only), replacing NSE.BO.</b></li><li><b>v12.9: National Stock Exchange of India now uses the Yahoo ID NSE.BO by default (no manual entry or refresh needed; you can still override it). The “Updated x/y holdings” message and the Online quote Worker URL are now hidden inside the collapsed “Live quote feed” panel below the holdings list.</b></li><li><b>v12.8 (mobile): every holding now has a Yahoo Finance ID box in its details (stocks and mutual funds). Enter a ticker such as HDFCBANK.NS, a BSE code or a Yahoo fund ticker, tap Check &amp; save, and that ID is used for the live price, day change and trend graph. It is verified before saving, remembered on this device, included in the cloud backup, and can be reset to the automatic source. Previous close is now taken from the prior daily bar when intraday data is unavailable.</b></li><li><b>v12.7: Fixed blank Portfolio → Performance and Wealth plan cards. Investment by Month now shows one-time and SIP / autopay for stocks and mutual funds straight from the MF&amp;Stock Ledger sheet; Portfolio Insights, Channel Mix and Cumulative Accumulation charts fill correctly. Mobile touch and chart-size polish, faster offline service worker.</b></li><li><b>v12.6: Portfolio analytics are rendered independently so one chart cannot prevent the executive summary, allocation matrix or ledger insights from appearing. Wealth-plan SIP vs One-Time and cumulative investment charts now render directly from the parsed Ledger Sheet / MF&amp;Stock Ledger, with visible error and empty states.</b></li><li><b>v12.5: Added support for the latest master workbook’s “Ledger Sheet” name and month-summary table layout.</b></li><li><b>v12.3 (mobile): Portfolio Sort, value switch (Current / 1D returns / Total returns / Price) and the All / Stocks / Mutual funds summary now rotate on tap instead of opening a pop-up; Deep dive shows only back / forward arrows with a position counter; Contributions and Realised P&amp;L get card-style summaries and stacked rows instead of wide tables.</b></li><li><b>v12.2 (mobile): Portfolio redesigned like the Groww app — underline tab strip (Holdings, Performance, Wealth plan, Deep dive, Realised P&amp;L, Contributions), ALL / STOCKS / MUTUAL FUNDS pills, a holdings summary card (value, 1D returns, total returns, invested) with hide-values, Performance and options buttons, a Sort sheet, a Current (Invested) / 1D returns / Total returns / Market price switch, and flat rows with name, share count, trend line and value. Web layout unchanged.</b></li><li><b>v12.1: MF&STOCK LEDGER is now parsed in both standard and dashboard-export workbooks; sheet-name matching and monthly/pivot layout detection are more tolerant, including transposed pivots.</b></li><li><b>v12.0: Invest page places Insights &amp; Analysis beside Total investment by FY in a balanced two-column row to remove the unused gap. Portfolio pre-fills NSE.BO for National Stock Exchange of India stock IDs.</b></li><li><b>v11.9: Portfolio recognises National Stock Exchange of India as Yahoo Finance ID NSE.BO; MF&amp;Stock Ledger month-wise parser now handles pivot labels in shifted columns and standard month-summary tables.</b></li><li><b>v11.8: Faster app unlock — the lock screen closes the moment your fingerprint / PIN is accepted, the biometric prompt opens straight away, and the workbook now opens behind the lock screen using a cached key, so data is ready when you unlock. Invest (web): Total investment by FY now sits where Analysis was, and Analysis spans the full width.</b></li><li><b>v11.7: Invest now shows the MF&amp;Stock Ledger sheet — month-wise investing split into one-time and autopay, stock vs mutual fund, a monthly / total-so-far chart and tap-to-open months with the individual payments. “Things to review” (loan and allocation checks) was removed from Invest, its allocation warning now appears in Analysis, and the Analysis “you invest a month” line was replaced by ledger insights. Mobile: pull down at the top of a page to refresh the workbook, an offline banner, and a touch-friendly month list.</b></li><li><b>v11.2: App lock — set a 4 or 6 digit PIN (footer: 🔒 App lock) with optional fingerprint / face unlock; once unlocked the saved Excel password is used automatically on mobile. Excel studio: formula cells are locked (green, read-only), empty rows, columns and cells are hidden, new sheet and column headers. Calendar footer is always scrollable clear of the bottom bar.</b></li><li><b>v11.6: Sale proceeds remain available until a purchase is explicitly assigned to “Available sale funds”. New stock / MF purchases ask for External funds or Available sale funds, validate the available balance, and record the funding source in the Dashboard Entries worksheet.</b></li><li><b>v11.1: Mobile PWA: fixed the large blank gap above the footer on Overview, Invest, Portfolio, Calendar and Loans, and the blank space at the top of Guides and Excel (the hidden Calendar section was still taking up room). Funds available from stock / MF sales are now shown in Overview next to assets, as an “Assets by type” row, and in the Net worth details; they were already added to net worth.</b></li><li><b>v11.0: Mobile PWA content-height and tab rendering fixes; combined figures appear only in the top KPI strip. Mobile Guides and Excel navigation works before workbook data is ready, with visible empty/error states. v10.8: Calendar and Guides now render on demand with visible fallback messages if workbook data or rendering fails; mobile section layout uses content-driven height and a single bottom-nav clearance; encrypted workbook password is cached only in sessionStorage for the current app session and is cleared when rejected.</b></li><li><b>v10.7: removed excessive mobile whitespace after short sections and around the footer; Realised P&amp;L KPIs and total row now combine the P&amp;L worksheet with Sales Transaction Log. Sales-log tax estimate is 30% and after-tax amount is 70%; combined return uses total cost basis.</b></li><li><b>v10.5: Portfolio Realised P&L tab now includes a chronological Stock & Mutual Fund sales transaction log with units, average cost, sale price, cost basis, proceeds and realised P&L totals. v10.4: fully sold holdings (zero remaining units) are hidden from the portfolio holdings list; recorded sales are applied once to the authoritative Stock & MF Tracking sheet, reducing units and invested cost while retaining the Sales Ledger audit trail. v10.3: all-time MF / stock contribution table with category, units, this-month and cumulative totals; Excel formula cells highlighted; calendar mobile footer safe-area spacing reinforced. v10.2: sale ledger for stocks and mutual funds; sale proceeds appear as available funds, remaining units and cost basis update immediately, realised P/L uses average cost, Sales Ledger is included in workbook export and cloud backup; Excel Studio redesigned; contribution tab includes holding-wise MF / stock table; calendar mobile footer and scroll spacing improved.</b></li><li><b>v10.1 (mobile): portfolio price timestamps use dd/mm/yy and 24-hour time when available; price/return figures have stronger contrast; right-side values expand details below; the mini graph toggles an intraday graph with day change stats without opening holding details. Calendar planner spacing and bottom text wrapping fixed.</b></li><li><b>v10.0: added an interactive Excel Sheet workspace with view/edit modes for every worksheet, cell search and Excel export/apply; portfolio mini-graphs now prioritize the latest trading session; mobile price tap cycles Price/NAV, Day % and Day amount change, with last-updated timestamp and expandable search beside sorting.</b></li><li><b>v9.5 (mobile): drill-down charts are donuts with a tappable legend and no axis labels; tabs and cards expand in place below instead of opening a page; selected bottom-bar label always readable; Guide rows cleaned up.</b></li><li><b>v9.4: mobile: net worth pie on Overview, Invest purpose table hidden, card-deck swipe no longer changes sections, detail views open as full pages (swipe right to go back), minimal Guide. Light theme text contrast and dialog borders improved on web and mobile.</b></li><li><b>v9.3: Contributions is now a tab beside Realised P&amp;L on web and mobile. Mobile: Overview and Invest home pages show Net worth / Total current investment, with the other figures in a scrollable chip bar; holdings header removed with filters and refresh on one line; Realised P&amp;L explains when the loaded workbook has no P&amp;L sheet.</b></li><li><b>v9.2 (mobile): swipeable bottom menu with every section; Overview &quot;Where each month goes&quot; and Invest values (expected growth, purpose table) always expanded; Portfolio: Groww-style holdings list with mini trend graph and tap-to-expand details, Contributions moved to the top tab bar, extra plus button removed (floating Add kept); Realised P&amp;L fixed (tab was hidden by a layout bug) and P&amp;L sheet detection made tolerant.</b></li><li><b>v9.1: minimal mobile layout (phones only). Four-tab bottom bar with a More sheet, compact app bar, summary rows and collapsible sections that open details on tap, and a calendar and footer spacing fix. Desktop unchanged.</b></li><li><b>v8.6: Realised P&amp;L now reads from the dedicated P&amp;L worksheet with automatic header detection. Calendar KPI row displays all five metrics on one line on desktop. Top navigation typography, sizing and spacing refined.<br><b>v8.5 realised P&amp;L rendering fix:</b> uses fixed A28:K33 cell mapping, reads cached/formatted cell values, and refreshes the report when the Realised P&amp;L tab is opened.<br><b>v8.4 realised P&amp;L workbook fix:</b> reads A28:K33 directly from the Stock &amp; MF Tracking worksheet cells, including cached Excel formula results; updates the visible app version to 8.4.<br><b>v8.3 interface refinements:</b></b> calendar planner actions stay in one horizontal toolbar; improved light-theme text contrast; added sidebar/top-bar navigation toggle; Realised P&amp;L now reads the explicit A28:K33 report block with robust header and formatted-value handling.<br><b>v8.2 loan and realised P&amp;L fixes:</b> Master file Current Balance is used for all loan accounts; Home Loan-Pradeep Kumar is classified as the main Home Loan and excluded from Other Loans; Realised P&amp;L reads the A26:K33 cells directly and formats returns correctly; dark-theme card artwork corner outlines removed.<br><b>v8.1 loan and portfolio tabs:</b> Overview now shows total outstanding loans; Home Loan Insurance is treated as a separate loan account, not the Home Loan Transaction account; Realised P&amp;L has its own Portfolio tab beside Deep dive.<br><b>v8.0 loan overview:</b> added an Existing Loans count and click-through summary on Overview; Loans now lists additional Type = Loan accounts from Master file, including sanction amount, outstanding, monthly deduction and expected completion.</li><li><b>v7.9 calendar and mobile polish:</b> month progress bar, swipe left/right to change month, month slide animation, colour-dot day cells with the selected day shown right under the calendar, swipeable KPI rail and card-style planner on phones, haptic taps, update-ready toast, lighter glass effects, PageUp/PageDown month shortcuts on desktop, tabular figures, stronger focus rings.</li><li><b>v7.8 portfolio backlog integration:</b> Portfolio now reads manual MF / Stock backlog rows from Dashboard Entries / Investment Log, while skipping dashboard-exported rows already reflected in Stock &amp; MF Tracking. Manual log entries remain read-only and are never written into the holdings tracker; dashboard-entered purchases still update the tracker on export. Holdings are scanned dynamically beyond the original fixed row range.</li><li><b>v7.2 customization and loan clarity:</b> added Slow / Medium / Fast animation speed; calendar Alerts button explains due and overdue items and lets you mark a completed payment as done; removed Projected corpus and duplicate loan KPI cards from Loans; consolidated outstanding, interest paid and MaxGain savings into Home Loan at a Glance.</li><li><b>Loan and calendar refinements v7.1:</b> Project corpus moved beside the FY chart; Home Loan at a Glance removes redundant start-year tiles and consolidates lender and loan facts; Principal and Interest now open separate FY and month-wise drill-downs; month-only loan tables can supply FY totals; calendar uses the right-side space for upcoming items.</li><li><b>Minimal layout v7.0:</b> top bar now uses icons (open workbook, refresh, auto-refresh, hide values, install, cloud); workbook name and last-update time moved to the footer; removed the NeoPOP X banner; added an About section.</li><li><b>Loans v7.0:</b> Principal vs interest drill-down is sorted latest financial year first, shows a month-wise breakup per FY when the sheet has monthly rows, and a new EMI &amp; prepayment planner shows remaining interest and the saving from an extra monthly amount.</li><li><b>Help v7.0:</b> detailed How to use guide and a downloadable demo workbook with random figures.</li><li><b>Customize simplification v6.4:</b> removed the in-drawer colour-theme gallery and home-screen/drill-down chart configuration panels; retained the home-screen chart color palette selector. Added selectable lift-and-glow, soft-bounce, 3D-tilt and glow-pulse hover effects with reduced-motion support.</li><li><b>Cloud backup reliability v6.3:</b> clearer Google Drive network/CORS and HTTP permission diagnostics; corrected multipart CRLF framing for cloud uploads. Existing backups are not deleted or migrated by this update.</li><li><b>Mobile Portfolio v6.2:</b> redesigned the Portfolio navigation into four working sections—Holdings, Performance, Wealth plan and Deep dive—with a cleaner Grow-inspired mobile layout, refined holding cards, smoother tab transitions, improved touch scrolling and safer-area spacing. Existing workbook data, calculations, quote sources and investment workflows are retained.</li><li><b>Mobile PWA v6.1:</b> Portfolio summary now follows the selected Mutual Fund / Stock filter; Google Drive restore offers a clear local-master overwrite option; mobile password entry and light-theme navigation are easier to read and use.</li><li><b>Private Google Drive backups:</b> all new cloud backups are saved in Google Drive’s hidden app-data area, not a visible My Drive folder; restore still checks older visible backups for compatibility.</li><li><b>Calendar export sync:</b> remembers the calendar snapshot already exported for this workbook, hides the redundant “Sync current calendar entries” action when nothing has changed, and only reports calendar rows as newly synchronized when the calendar has changed.</li><li><b>Theme and page stability:</b> fixed theme changes so the active dashboard page stays visible; the top-right picker and the in-Customize theme gallery share one saved theme state.</li><li><b>Customization drawer:</b> corrected the floating side panel, added a dimmed backdrop and independent scrolling, and stopped saved chart/hover preferences from being reset at startup.</li><li><b>Credit-card wallet:</b> stabilized the 3D card deck viewport and responsive card geometry across wallet page transitions and screen sizes.</li><li><b>Theme picker restored:</b> choose Light, Dark, Midnight, Ocean, Forest, Sunset, Violet, Rose, Sand, Sky or Mint from the top-right corner; the selection is saved on this device.</li><li><b>Changelog readability:</b> the changelog panel now uses a solid theme-aware surface, so text remains readable over the dashboard background in dark and light themes.</li><li><b>Quick user instructions:</b> a new “How to use” link in the footer opens the existing Guides section.</li><li><b>Investment entry editing:</b> unexported Stock / MF entries can be edited from “Excel &amp; changes”; date, units, price, amount and bank-ledger choice are updated together.</li><li><b>Workbook workflow:</b> dashboard investment changes remain staged in this browser until you export the updated master Excel workbook and replace/reload your master file.</li></ul><p class="mut">Previously exported entries should be edited in Excel, then the saved workbook should be reloaded in the dashboard. Direct, automatic write-back to an open Excel file is not enabled.</p></div></div>
 <div class="changelog-backdrop" id="usageModal" role="dialog" aria-modal="true" aria-labelledby="usageTitle"><div class="changelog-box"><div class="changelog-head"><div><h2 id="usageTitle">How to use Finance Dashboard</h2><p class="mut">Step-by-step guide · everything runs in your browser</p></div><button type="button" class="btn sm" id="closeUsage" aria-label="Close instructions">✕</button></div><div class="v7use">
 <h3>1 · Quick start</h3><ol><li>Click the <b>folder icon</b> (top right) and choose your master .xlsx workbook. Password-protected files are supported; you will be asked for the password.</li><li>The workbook name and the time it was last loaded appear in the <b>footer</b>.</li><li>Pick a section from the left menu. Click any card, bar or table row to drill down; use <b>Close</b> or the breadcrumbs to go back.</li><li>No workbook yet? Download the <b>demo workbook</b> below and open it to see how everything looks.</li></ol>
 <h3>2 · Top-bar icons</h3><ul><li><b>Folder</b> – open a workbook.</li><li><b>Circular arrows</b> – reload the current workbook after editing it in Excel.</li><li><b>Lightning</b> – auto-refresh on/off (highlighted when on).</li><li><b>Eye</b> – hide or show all amounts on screen.</li><li><b>Download arrow</b> – install the app on your phone or computer (appears only when your browser allows it).</li><li><b>Cloud</b> – back up to or restore from your own Google Drive.</li></ul>
@@ -4269,7 +4273,7 @@ $('#calMail').onclick=()=>{const to=$('#calEmail').value.trim();if(!/^[^@\s]+@[^
 /* ===== v2.7 Standalone Engine: Official Bank Logos, True Utilization, Checkboxes & PWA ===== */
 (function(){
  const verEl = document.getElementById('appVer');
- if(verEl) verEl.textContent = 'Version 17.2';
+ if(verEl) verEl.textContent = 'Version 18.0';
 
  // 1. Official Vector Emblems for Indian Banking Credit Cards
  const BANK_LOGOS = {
@@ -4562,7 +4566,7 @@ $('#calMail').onclick=()=>{const to=$('#calEmail').value.trim();if(!/^[^@\s]+@[^
 /* ===== v2.8 Trading Ticker JS Update ===== */
 (function(){
  const verEl = document.getElementById('appVer');
- if(verEl) verEl.textContent = 'Version 17.2';
+ if(verEl) verEl.textContent = 'Version 18.0';
 
  const oldTape = document.getElementById('tape');
  if(oldTape) oldTape.remove();
@@ -9703,12 +9707,13 @@ FD.native.notify={
   return Promise.resolve(L.getPending()).then(function(p){var mine=((p&&p.notifications)||[]).filter(function(n){return n.id>=BASE&&n.id<BASE+1000}).map(function(n){return{id:n.id}});return mine.length?L.cancel({notifications:mine}):null}).then(function(){
    if(!on())return 0;var items=plan();if(!items.length)return 0;
    return L.schedule({notifications:items.map(function(it,i){return{id:BASE+i,title:it.title,body:it.body,schedule:{at:it.at,allowWhileIdle:true}}})}).then(function(){return items.length})}).catch(function(){return 0}).then(function(n){syncing=false;return n})}};
-if(isNative){var nt=0,syncSoon=function(ms){clearTimeout(nt);nt=setTimeout(function(){if(on())FD.native.notify.sync()},ms||2000)};
+ if(isNative){var nt=0,syncSoon=function(ms){clearTimeout(nt);nt=setTimeout(function(){if(window.FD&&FD.reminders&&FD.reminders.sync){FD.reminders.sync();return}if(on())FD.native.notify.sync()},ms||2000)};
  addEventListener('load',function(){syncSoon(4000)});
  var list=q('#calChecklist');if(list){try{new MutationObserver(function(){syncSoon(2500)}).observe(list,{childList:true})}catch(e){}}
  var A=plug('App');if(A&&A.addListener){try{A.addListener('appStateChange',function(s){if(s&&s.isActive)syncSoon(800)})}catch(e){}}}
 /* ---------- settings row (Workbook > Profile) ---------- */
 function addRow(){
+ if(document.getElementById('v18PfpRemRow'))return;
  if(!isNative||!FD.native.notify.supported()||document.getElementById('fdNotifRow'))return;
  var p=q('#profile');if(!p)return;
  var t=[].slice.call(p.querySelectorAll('*')).find(function(e){return e.children.length===0&&e.textContent.trim()==='Hide values'});if(!t)return;
@@ -9739,6 +9744,8 @@ var armed=0,toast=null,tt=0;
 function say(t){if(!toast){toast=document.createElement('div');toast.id='fdToast';toast.setAttribute('role','status');document.body.appendChild(toast)}
  toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
 App.addListener('backButton',function(){
+ var cmd=document.getElementById('v18Cmd');if(cmd&&cmd.classList.contains('open')){cmd.classList.remove('open');return}
+ var rem=document.getElementById('v18Rem');if(rem&&rem.classList.contains('open')){rem.classList.remove('open');return}
  if(closeTop())return;
  var st=history.state;
  if(document.body.classList.contains('detailing')||(st&&st.financeDashboardPWA&&(st.depth>0||st.detail))){history.back();return}
@@ -9748,6 +9755,1146 @@ App.addListener('backButton',function(){
 });
 })();
 
+</script>
+<style id="v18-overhaul">
+/* =====================================================================
+   v18.0 · ATELIER MOTION OVERHAUL
+   Cohesive depth, crisp typography, fluid 60fps transitions,
+   frosted dock, scroll hairline, Command Palette & Reminders Center
+   ===================================================================== */
+:root{
+  --v18-ease:cubic-bezier(.22,1,.36,1);
+  --v18-spring:cubic-bezier(.34,1.38,.52,1);
+  --v18-bg:#F3F6F2;
+  --v18-surf:#FFFFFF;
+  --v18-surf-2:#F8FAF7;
+  --v18-line:rgba(15,31,22,.08);
+  --v18-line-strong:rgba(15,31,22,.14);
+  --v18-ink:#0F1F16;
+  --v18-mut:#55665B;
+  --v18-accent:#16A34A;
+  --v18-accent-2:#15803D;
+  --v18-gold:#D97706;
+  --v18-danger:#DC2626;
+  --v18-shadow-sm:0 1px 2px rgba(15,31,22,.04),0 6px 20px -12px rgba(15,31,22,.12);
+  --v18-shadow-md:0 2px 6px rgba(15,31,22,.04),0 18px 40px -20px rgba(15,31,22,.16);
+  --v18-shadow-lg:0 28px 64px -22px rgba(15,31,22,.26);
+  --v18-sheen:rgba(255,255,255,.78);
+  --v18-dock:rgba(255,255,255,.82);
+  --v18-top:rgba(243,246,242,.82);
+  --v18-spot:rgba(22,163,74,.08);
+  --v18-hero:linear-gradient(140deg,#0E6B35 0%,#15803D 46%,#1DA857 100%);
+  --v18-hero-ink:#FFFFFF;
+  --v18-hero-mut:rgba(255,255,255,.8);
+}
+body:not(.theme-light){
+  --v18-bg:#0A0F0C;
+  --v18-surf:#111914;
+  --v18-surf-2:#16211A;
+  --v18-line:rgba(232,243,235,.08);
+  --v18-line-strong:rgba(232,243,235,.16);
+  --v18-ink:#EDF4EE;
+  --v18-mut:#8DA394;
+  --v18-accent:#34D399;
+  --v18-accent-2:#10B981;
+  --v18-gold:#FBBF24;
+  --v18-danger:#F87171;
+  --v18-shadow-sm:0 1px 2px rgba(0,0,0,.35),0 8px 24px -14px rgba(0,0,0,.55);
+  --v18-shadow-md:0 4px 12px rgba(0,0,0,.35),0 22px 48px -22px rgba(0,0,0,.68);
+  --v18-shadow-lg:0 30px 70px -24px rgba(0,0,0,.85);
+  --v18-sheen:rgba(255,255,255,.06);
+  --v18-dock:rgba(17,25,20,.84);
+  --v18-top:rgba(10,15,12,.82);
+  --v18-spot:rgba(52,211,153,.09);
+  --v18-hero:linear-gradient(140deg,#0A3F25 0%,#0E5C35 50%,#147A46 100%);
+  --v18-hero-ink:#F2FBF5;
+  --v18-hero-mut:rgba(242,251,245,.76);
+}
+
+/* Smooth theme cross-fade */
+body{
+  background:var(--v18-bg)!important;
+  color:var(--v18-ink)!important;
+  transition:background-color .45s var(--v18-ease),color .35s var(--v18-ease);
+  font-feature-settings:"tnum" 1,"lnum" 1,"cv02" 1;
+  -webkit-font-smoothing:antialiased;
+}
+body.theme-light{
+  background:
+    radial-gradient(1100px 520px at 8% -8%,rgba(22,163,74,.08),transparent 62%),
+    radial-gradient(900px 460px at 96% 2%,rgba(217,119,6,.06),transparent 58%),
+    var(--v18-bg)!important;
+}
+body:not(.theme-light){
+  background:
+    radial-gradient(1000px 520px at 10% -10%,rgba(16,185,129,.12),transparent 60%),
+    radial-gradient(850px 460px at 94% 0%,rgba(251,191,36,.06),transparent 56%),
+    var(--v18-bg)!important;
+}
+
+/* Ultra-thin scroll progress hairline */
+#v18Progress{
+  position:fixed;left:0;top:0;height:2.5px;width:100%;z-index:10060;
+  transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+  background:linear-gradient(90deg,var(--v18-accent),var(--v18-gold));
+  opacity:.92;will-change:transform;
+}
+
+/* Sticky frosted top bar */
+html body .top{
+  position:sticky;top:0;z-index:55;
+  padding:14px 12px 12px!important;
+  margin:-8px -12px 12px!important;
+  border-radius:0 0 20px 20px;
+  transition:background-color .3s var(--v18-ease),box-shadow .3s var(--v18-ease),backdrop-filter .3s var(--v18-ease);
+}
+html body .top.v18-scrolled{
+  background:var(--v18-top);
+  backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 1px 0 var(--v18-line),0 14px 28px -22px rgba(0,0,0,.28);
+}
+html body .top h1{
+  font-family:Sora,Figtree,system-ui,sans-serif!important;
+  font-weight:800!important;
+  letter-spacing:-0.032em!important;
+  line-height:1.1!important;
+  transition:transform .3s var(--v18-ease),opacity .25s ease;
+}
+html body .top small#sub{
+  display:block;margin-top:2px;color:var(--v18-mut)!important;font-weight:500;letter-spacing:-.005em;
+}
+#v18Greet{
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:3px;
+  font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--v18-accent-2);opacity:.92;
+}
+body:not(.theme-light) #v18Greet{color:var(--v18-accent)}
+@media(min-width:701px){
+  html body .top{margin:0 0 14px!important;padding:12px 16px!important;border-radius:20px}
+}
+
+/* Top bar action pills: Command Palette + Reminders Bell */
+#v18CmdBtn,#v18BellBtn{
+  position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+  height:40px;min-width:40px;padding:0 12px;border-radius:99px!important;
+  background:var(--v18-surf)!important;color:var(--v18-ink)!important;
+  border:1px solid var(--v18-line-strong)!important;
+  box-shadow:var(--v18-shadow-sm),inset 0 1px 0 var(--v18-sheen)!important;
+  font:700 .78rem Figtree,system-ui,sans-serif!important;
+  cursor:pointer;white-space:nowrap;
+  transition:transform .22s var(--v18-spring),box-shadow .22s var(--v18-ease),border-color .22s ease;
+}
+#v18BellBtn{padding:0!important;width:40px!important}
+#v18CmdBtn:hover,#v18BellBtn:hover{
+  transform:translateY(-1.5px);box-shadow:var(--v18-shadow-md)!important;border-color:var(--v18-accent)!important;
+}
+#v18CmdBtn:active,#v18BellBtn:active{transform:scale(.94)!important}
+#v18CmdBtn kbd{
+  font:600 .66rem "Geist Mono",ui-monospace,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--v18-surf-2);border:1px solid var(--v18-line);color:var(--v18-mut);
+}
+#v18BellBadge{
+  position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;
+  border-radius:99px;background:var(--v18-danger);color:#fff;
+  font:800 10.5px/19px Figtree,system-ui,sans-serif;text-align:center;
+  box-shadow:0 0 0 2px var(--v18-bg),0 4px 10px rgba(220,38,38,.35);
+  transition:transform .3s var(--v18-spring),opacity .2s ease;
+}
+#v18BellBadge[hidden]{display:none!important}
+#v18BellBtn.v18-ring svg{animation:v18BellRing .7s var(--v18-ease)}
+@keyframes v18BellRing{
+  0%,100%{transform:rotate(0)}
+  18%{transform:rotate(14deg)}
+  36%{transform:rotate(-12deg)}
+  54%{transform:rotate(8deg)}
+  72%{transform:rotate(-5deg)}
+}
+@media(max-width:700px){
+  html[data-ui] body .top{gap:8px!important;padding:12px 12px 10px!important;flex-wrap:nowrap!important}
+  html[data-ui] body .top>div:first-child{flex:1 1 auto;min-width:0}
+  html[data-ui] body .top h1{font-size:1.38rem!important;line-height:1.15!important}
+  #v18Greet{display:none!important}
+  #v18CmdBtn,#v18BellBtn{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;flex:none!important}
+  html[data-ui] body .top #visibility,html body .top #visibility{display:none!important}
+  #v18CmdBtn .v18-cmd-lb,#v18CmdBtn kbd{display:none!important}
+  html body #fxCord{width:46px!important;margin-left:-23px!important}
+}
+@media(min-width:701px){
+  html[data-ui] body nav.sb button[data-v] .nbadge,html body nav.sb .nbadge{
+    position:static!important;margin-left:auto!important;transform:none!important;flex:none!important;
+  }
+  html.sb-min body nav.sb button[data-v] .nbadge{
+    position:absolute!important;top:4px!important;right:6px!important;margin:0!important;
+  }
+}
+
+/* Elevated Cards + subtle interactive spotlight */
+html body .c{
+  position:relative;overflow:hidden;
+  background:var(--v18-surf)!important;
+  border:1px solid var(--v18-line)!important;
+  border-radius:22px!important;
+  box-shadow:var(--v18-shadow-sm),inset 0 1px 0 var(--v18-sheen)!important;
+  transition:transform .32s var(--v18-spring),box-shadow .32s var(--v18-ease),border-color .28s ease!important;
+}
+html body .c::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(360px circle at var(--v18-mx,50%) var(--v18-my,50%),var(--v18-spot),transparent 65%);
+}
+@media(hover:hover) and (pointer:fine){
+  html body .c:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--v18-shadow-md),inset 0 1px 0 var(--v18-sheen)!important;
+    border-color:var(--v18-line-strong)!important;
+  }
+  html body .c:hover::after{opacity:1}
+}
+html body .c:active[role=button]{transform:scale(.985)!important}
+
+/* Redesigned Hero Surfaces with subtle diagonal sheen */
+html body #ov .hero,
+html body .liab-hero{
+  background:var(--v18-hero)!important;
+  color:var(--v18-hero-ink)!important;
+  border:0!important;
+  border-radius:26px!important;
+  box-shadow:0 24px 48px -22px rgba(21,128,61,.55),inset 0 1px 0 rgba(255,255,255,.26)!important;
+}
+html body #ov .hero::before,
+html body .liab-hero::before{
+  content:"";position:absolute;inset:-40% -20%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.12) 48%,transparent 58%);
+  transform:translateX(-70%);
+  animation:v18HeroSheen 1.6s var(--v18-ease) .25s 1 forwards;
+}
+@keyframes v18HeroSheen{to{transform:translateX(70%)}}
+html body #ov .hero h2,
+html body #ov .hero .mut,
+html body .liab-hero .mut{color:var(--v18-hero-mut)!important}
+html body #ov .hero .big{
+  font-family:Sora,Figtree,system-ui,sans-serif!important;
+  letter-spacing:-0.038em!important;
+  color:var(--v18-hero-ink)!important;
+}
+html body #ov .hero .split{
+  height:10px!important;border-radius:99px!important;background:rgba(255,255,255,.22)!important;overflow:hidden;
+}
+html body #ov .hero .split i{transition:width 1s var(--v18-ease)!important}
+
+/* Hero Typography & KPI Numbers */
+html body .med,html body .big,html body .detail-kpi b{
+  letter-spacing:-0.025em;font-variant-numeric:tabular-nums lining-nums;
+}
+
+/* Choreographed View & Card Entrance Animations */
+@keyframes v18ViewIn{
+  from{opacity:0;transform:translate3d(0,14px,0) scale(.992)}
+  to{opacity:1;transform:none}
+}
+@keyframes v18CardRise{
+  from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}
+  to{opacity:1;transform:none}
+}
+html body .view.on{animation:v18ViewIn .42s var(--v18-ease) both!important}
+html body .view.on .c.v18-in{
+  animation:v18CardRise .5s var(--v18-ease) both;
+  animation-delay:calc(min(var(--v18-idx,0),10)*42ms);
+}
+html body .view.on .c.v18-wait{opacity:0;transform:translate3d(0,16px,0)}
+@supports(view-transition-name:none){
+  ::view-transition-old(root){animation:v18VtOut .18s ease both}
+  ::view-transition-new(root){animation:v18VtIn .32s var(--v18-ease) both}
+}
+@keyframes v18VtOut{to{opacity:0;transform:scale(.99)}}
+@keyframes v18VtIn{from{opacity:0;transform:translateY(10px) scale(.992)}}
+
+/* Tactile Buttons & Ripple */
+html body .btn{
+  position:relative;overflow:hidden;border-radius:14px!important;
+  transition:transform .2s var(--v18-spring),background-color .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+html body .btn:active{transform:scale(.96)!important}
+html body .btn.p{
+  background:linear-gradient(135deg,var(--v18-accent),var(--v18-accent-2))!important;
+  color:#fff!important;border-color:transparent!important;
+  box-shadow:0 8px 20px -10px rgba(22,163,74,.65),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+html body .btn.p:hover{box-shadow:0 12px 26px -10px rgba(22,163,74,.75),inset 0 1px 0 rgba(255,255,255,.3)!important;transform:translateY(-1px)}
+.v18-rip{
+  position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);
+  background:currentColor;opacity:.16;animation:v18Rip .55s var(--v18-ease) forwards;
+}
+@keyframes v18Rip{to{transform:scale(2.8);opacity:0}}
+
+/* Frosted Floating Mobile Dock & Refined Desktop Sidebar */
+@media(max-width:700px){
+  html body nav.sb{
+    background:var(--v18-dock)!important;
+    backdrop-filter:blur(22px) saturate(1.6)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(1.6)!important;
+    border:1px solid var(--v18-line-strong)!important;
+    border-radius:26px!important;
+    box-shadow:0 14px 36px -12px rgba(0,0,0,.22),inset 0 1px 0 var(--v18-sheen)!important;
+  }
+  html body nav.sb>button[data-v].on{
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px -8px rgba(22,163,74,.45);
+  }
+}
+@media(min-width:701px){
+  html body nav.sb{
+    background:var(--v18-surf)!important;
+    border-right:1px solid var(--v18-line)!important;
+    box-shadow:1px 0 0 var(--v18-line),8px 0 32px -28px rgba(0,0,0,.25)!important;
+  }
+}
+
+/* Smooth privacy blur transition when hiding values */
+.hv,[data-n],.big,.med{transition:filter .28s var(--v18-ease),opacity .25s ease}
+body.hide-values .hv,body.hide-values [data-n]{filter:blur(6px)}
+
+/* Table Row Hover Polish */
+html body tbody tr{transition:background-color .18s ease}
+html body tbody tr:hover{background:color-mix(in srgb,var(--v18-accent) 5%,transparent)}
+
+/* Segmented controls */
+html body .seg{
+  background:var(--v18-surf-2)!important;border:1px solid var(--v18-line)!important;
+  border-radius:14px!important;padding:3px!important;
+}
+html body .seg button{border-radius:11px!important;transition:background-color .22s ease,color .22s ease,transform .18s var(--v18-spring)!important}
+html body .seg button.on{
+  background:var(--v18-surf)!important;color:var(--v18-ink)!important;
+  box-shadow:var(--v18-shadow-sm)!important;
+}
+
+/* Empty Dropzone Upgrade */
+html body #empty>div{
+  border-radius:26px!important;
+  background:var(--v18-surf)!important;
+  border:1.5px dashed var(--v18-line-strong)!important;
+  box-shadow:var(--v18-shadow-md)!important;
+  transition:transform .3s var(--v18-spring),border-color .25s ease;
+}
+
+/* ================= COMMAND PALETTE (#v18Cmd) ================= */
+#v18Cmd{
+  position:fixed;inset:0;z-index:10100;display:grid;place-items:start center;
+  padding:min(12vh,96px) 16px 24px;
+  background:rgba(10,15,12,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+#v18Cmd.open{opacity:1;pointer-events:auto}
+.v18-cmd-box{
+  width:min(560px,100%);background:var(--v18-surf);color:var(--v18-ink);
+  border:1px solid var(--v18-line-strong);border-radius:24px;overflow:hidden;
+  box-shadow:var(--v18-shadow-lg);
+  transform:translateY(-14px) scale(.97);transition:transform .28s var(--v18-spring);
+}
+#v18Cmd.open .v18-cmd-box{transform:none}
+.v18-cmd-hd{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--v18-line);
+}
+.v18-cmd-hd input{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--v18-ink);
+  font:600 .98rem Figtree,system-ui,sans-serif;
+}
+.v18-cmd-list{max-height:min(56vh,380px);overflow:auto;padding:8px}
+.v18-cmd-it{
+  width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;
+  border:0;border-radius:14px;background:transparent;color:var(--v18-ink);
+  text-align:left;cursor:pointer;font:600 .9rem Figtree,system-ui,sans-serif;
+  transition:background-color .15s ease,transform .15s ease;
+}
+.v18-cmd-it:hover,.v18-cmd-it.sel{background:var(--v18-surf-2)}
+.v18-cmd-it small{margin-left:auto;color:var(--v18-mut);font-weight:500;font-size:.76rem}
+.v18-cmd-ic{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:var(--v18-surf-2);border:1px solid var(--v18-line);font-size:1rem;
+}
+
+/* ================= REMINDERS CENTER (#v18Rem) ================= */
+#v18Rem{
+  position:fixed;inset:0;z-index:10080;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(10,15,12,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .24s ease;
+}
+#v18Rem.open{opacity:1;pointer-events:auto}
+@media(min-width:701px){#v18Rem{align-items:center;padding:24px}}
+.v18-rem-box{
+  width:min(600px,100%);max-height:88dvh;display:flex;flex-direction:column;
+  background:var(--v18-surf);color:var(--v18-ink);
+  border:1px solid var(--v18-line-strong);
+  border-radius:28px 28px 0 0;box-shadow:var(--v18-shadow-lg);
+  transform:translateY(100%);transition:transform .34s var(--v18-ease);
+}
+@media(min-width:701px){
+  .v18-rem-box{border-radius:26px;transform:translateY(20px) scale(.97)}
+}
+#v18Rem.open .v18-rem-box{transform:none}
+.v18-rem-grip{width:38px;height:4px;border-radius:99px;background:var(--v18-line-strong);margin:10px auto 0}
+@media(min-width:701px){.v18-rem-grip{display:none}}
+.v18-rem-hd{
+  display:flex;align-items:center;gap:12px;padding:16px 20px 12px;border-bottom:1px solid var(--v18-line);
+}
+.v18-rem-hd h2{margin:0;font:800 1.15rem Sora,Figtree,sans-serif;letter-spacing:-.025em}
+.v18-rem-hd p{margin:2px 0 0;font-size:.78rem;color:var(--v18-mut)}
+.v18-rem-body{padding:14px 18px 24px;overflow:auto;display:grid;gap:14px}
+.v18-rem-status{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;
+  border-radius:16px;background:var(--v18-surf-2);border:1px solid var(--v18-line);
+}
+.v18-rem-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;
+  font:700 .72rem Figtree,system-ui,sans-serif;
+}
+.v18-rem-pill.ok{background:rgba(22,163,74,.14);color:var(--v18-accent-2)}
+body:not(.theme-light) .v18-rem-pill.ok{color:var(--v18-accent)}
+.v18-rem-pill.warn{background:rgba(217,119,6,.14);color:var(--v18-gold)}
+.v18-rem-pill.bad{background:rgba(220,38,38,.14);color:var(--v18-danger)}
+.v18-rem-tabs{display:flex;gap:6px;background:var(--v18-surf-2);padding:4px;border-radius:14px;border:1px solid var(--v18-line)}
+.v18-rem-tabs button{
+  flex:1;min-height:36px;border:0;border-radius:10px;background:transparent;color:var(--v18-mut);
+  font:700 .8rem Figtree,system-ui,sans-serif;cursor:pointer;transition:all .2s var(--v18-ease);
+}
+.v18-rem-tabs button.on{background:var(--v18-surf);color:var(--v18-ink);box-shadow:var(--v18-shadow-sm)}
+.v18-rem-list{display:grid;gap:10px}
+.v18-rem-card{
+  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;
+  padding:13px 14px;border-radius:18px;background:var(--v18-surf-2);
+  border:1px solid var(--v18-line);
+  transition:transform .2s var(--v18-spring),opacity .25s ease;
+}
+.v18-rem-card.done{opacity:.58}
+.v18-rem-card.overdue{background:rgba(220,38,38,.05);border-color:rgba(220,38,38,.22)}
+.v18-rem-chk{
+  width:28px;height:28px;border-radius:10px;border:2px solid var(--v18-line-strong);
+  background:var(--v18-surf);color:#fff;cursor:pointer;display:grid;place-items:center;
+  font-size:14px;font-weight:800;margin-top:2px;transition:all .22s var(--v18-spring);
+}
+.v18-rem-chk.on{background:var(--v18-accent);border-color:var(--v18-accent);transform:scale(1.06)}
+.v18-rem-title{font:700 .92rem Figtree,system-ui,sans-serif;line-height:1.3}
+.v18-rem-meta{font-size:.76rem;color:var(--v18-mut);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v18-rem-cat{padding:2px 7px;border-radius:6px;background:var(--v18-surf);border:1px solid var(--v18-line);font-weight:700;font-size:.68rem}
+.v18-rem-acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.v18-rem-acts button{
+  min-width:32px;height:32px;padding:0 8px;border-radius:10px;border:1px solid var(--v18-line);
+  background:var(--v18-surf);color:var(--v18-ink);cursor:pointer;font:700 .72rem Figtree,sans-serif;
+}
+.v18-rem-form{
+  display:grid;gap:10px;padding:14px;border-radius:18px;background:var(--v18-surf-2);border:1px solid var(--v18-line);
+}
+.v18-rem-form[hidden]{display:none!important}
+.v18-rem-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:460px){.v18-rem-grid2{grid-template-columns:1fr}}
+.v18-rem-form label{display:grid;gap:4px;font:700 .74rem Figtree,sans-serif;color:var(--v18-mut)}
+.v18-rem-form input,.v18-rem-form select{
+  width:100%;min-height:42px;padding:8px 11px;border-radius:12px;
+  border:1px solid var(--v18-line-strong);background:var(--v18-surf);color:var(--v18-ink);
+  font:600 .88rem Figtree,system-ui,sans-serif;
+}
+.v18-rem-chips{display:flex;flex-wrap:wrap;gap:6px}
+.v18-rem-chip{
+  padding:6px 12px;border-radius:99px;border:1px solid var(--v18-line-strong);
+  background:var(--v18-surf);color:var(--v18-mut);font:700 .74rem Figtree,sans-serif;cursor:pointer;
+  transition:all .2s var(--v18-spring);
+}
+.v18-rem-chip.on{background:var(--v18-accent);color:#fff;border-color:transparent}
+.v18-rem-empty{text-align:center;padding:24px 12px;color:var(--v18-mut);font-size:.86rem}
+#v18RemToast{
+  position:fixed;left:50%;top:16px;transform:translate(-50%,-120%);z-index:10120;
+  padding:11px 16px;border-radius:16px;background:var(--v18-ink);color:var(--v18-surf);
+  box-shadow:var(--v18-shadow-lg);font:700 .84rem Figtree,sans-serif;
+  transition:transform .35s var(--v18-spring),opacity .25s ease;opacity:0;pointer-events:none;
+  max-width:min(92vw,420px);text-align:center;
+}
+#v18RemToast.on{transform:translate(-50%,0);opacity:1}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  #v18Progress,.v18-rip,#v18BellBtn.v18-ring svg{animation:none!important}
+  html body .view.on,html body .view.on .c.v18-in,html body #ov .hero::before,html body .liab-hero::before{animation:none!important;opacity:1!important;transform:none!important}
+  html body .c,.v18-rem-box,.v18-cmd-box{transition:none!important}
+}
+</style>
+<script id="v18-overhaul-js">
+/* =====================================================================
+   v18.0 · Atelier Motion Engine, Command Palette & Reminders Center
+   ===================================================================== */
+(function(){
+'use strict';
+const $ = (s,r) => (r||document).querySelector(s);
+const $$ = (s,r) => [...(r||document).querySelectorAll(s)];
+const reduceMotion = () => {try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
+const escH = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = window.Capacitor;
+const isNative = !!(cap&&(typeof cap.isNativePlatform==='function'?cap.isNativePlatform():(cap.getPlatform&&cap.getPlatform()!=='web')));
+const getLN = () => {
+  if(!isNative) return null;
+  try{
+    if(window.FD&&FD.native&&FD.native.plug){const p=FD.native.plug('LocalNotifications');if(p)return p}
+    return (cap.Plugins&&cap.Plugins.LocalNotifications)||(cap.registerPlugin?cap.registerPlugin('LocalNotifications'):null);
+  }catch(e){return null}
+};
+
+/* ---------- Toast helper ---------- */
+let toastEl=null,toastT=0;
+function v18Toast(txt){
+  if(!toastEl){toastEl=document.createElement('div');toastEl.id='v18RemToast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl)}
+  toastEl.textContent=txt;toastEl.classList.add('on');clearTimeout(toastT);
+  toastT=setTimeout(()=>toastEl.classList.remove('on'),2800);
+}
+window.v18Toast=v18Toast;
+
+/* ---------- 1. Scroll progress hairline + sticky frosted top bar ---------- */
+const prog=document.createElement('div');prog.id='v18Progress';prog.setAttribute('aria-hidden','true');document.body.appendChild(prog);
+const topBar=$('.top');
+let scrollRaf=0;
+function onScroll(){
+  if(scrollRaf)return;
+  scrollRaf=requestAnimationFrame(()=>{
+    scrollRaf=0;
+    const h=document.documentElement.scrollHeight-window.innerHeight;
+    const y=window.scrollY||0;
+    prog.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,y/h)):0)+')';
+    if(topBar)topBar.classList.toggle('v18-scrolled',y>10);
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+/* ---------- 2. Contextual IST Greeting ---------- */
+function greetLabel(){
+  const hr=new Date().getHours();
+  if(hr<5)return'Good night';
+  if(hr<12)return'Good morning';
+  if(hr<17)return'Good afternoon';
+  return'Good evening';
+}
+if(topBar&&!$('#v18Greet')){
+  const ttlBox=topBar.querySelector('div');
+  if(ttlBox){
+    const gr=document.createElement('div');gr.id='v18Greet';
+    const dStr=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+    gr.textContent=greetLabel()+' · '+dStr;
+    ttlBox.insertBefore(gr,ttlBox.firstChild);
+  }
+}
+
+/* ---------- 3. Top bar Command Palette & Reminders Bell buttons ---------- */
+if(topBar&&!$('#v18CmdBtn')){
+  const cmdBtn=document.createElement('button');
+  cmdBtn.type='button';cmdBtn.id='v18CmdBtn';cmdBtn.setAttribute('aria-label','Quick jump and commands');cmdBtn.title='Search & actions (Ctrl+K)';
+  cmdBtn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="v18-cmd-lb">Jump</span><kbd>⌘K</kbd>';
+  cmdBtn.onclick=openCmd;
+  const bellBtn=document.createElement('button');
+  bellBtn.type='button';bellBtn.id='v18BellBtn';bellBtn.setAttribute('aria-label','Reminders & alerts');bellBtn.title='Reminders & due alerts';
+  bellBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="v18BellBadge" hidden>0</span>';
+  bellBtn.onclick=()=>openReminders();
+  const anchor=$('#visibility')||$('#mobileToolsBtn')||topBar.lastElementChild;
+  if(anchor){topBar.insertBefore(cmdBtn,anchor);topBar.insertBefore(bellBtn,anchor)}
+  else{topBar.appendChild(cmdBtn);topBar.appendChild(bellBtn)}
+}
+
+/* ---------- 4. Pointer Spotlight on cards ---------- */
+if(!reduceMotion()&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('pointermove',e=>{
+    const c=e.target.closest&&e.target.closest('.c');
+    if(!c)return;
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--v18-mx',(e.clientX-r.left)+'px');
+    c.style.setProperty('--v18-my',(e.clientY-r.top)+'px');
+  },{passive:true});
+}
+
+/* ---------- 5. Tactile Press Ripple ---------- */
+document.addEventListener('pointerdown',e=>{
+  if(reduceMotion())return;
+  const btn=e.target.closest&&e.target.closest('.btn,#v18CmdBtn,#v18BellBtn,.v18-cmd-it,.v18-rem-chip');
+  if(!btn)return;
+  const r=btn.getBoundingClientRect();
+  const sz=Math.max(r.width,r.height);
+  const sp=document.createElement('span');sp.className='v18-rip';
+  sp.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(e.clientX-r.left-sz/2)+'px;top:'+(e.clientY-r.top-sz/2)+'px';
+  btn.appendChild(sp);setTimeout(()=>sp.remove(),580);
+},{passive:true});
+
+/* ---------- 6. Staggered Card Reveal Choreography ---------- */
+let revObs=null;
+function animateActiveView(){
+  const v=$('.view.on');if(!v)return;
+  const cards=$$('.c',v);
+  if(reduceMotion()){cards.forEach(c=>{c.classList.remove('v18-wait');c.classList.add('v18-in')});return}
+  if(revObs)revObs.disconnect();
+  revObs=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        en.target.classList.remove('v18-wait');
+        en.target.classList.add('v18-in');
+        revObs.unobserve(en.target);
+      }
+    });
+  },{threshold:0.04,rootMargin:'40px 0px'});
+  const vh=window.innerHeight||800;
+  cards.forEach((c,i)=>{
+    c.style.setProperty('--v18-idx',Math.min(i,10));
+    c.classList.remove('v18-in','v18-wait');
+    const r=c.getBoundingClientRect();
+    if(r.top<vh*1.05){void c.offsetWidth;c.classList.add('v18-in')}
+    else{c.classList.add('v18-wait');revObs.observe(c)}
+  });
+}
+
+/* Smooth privacy blur sync */
+const visBtn=$('#visibility');
+function syncPrivacyClass(){document.body.classList.toggle('hide-values',!!window.hiddenValues)}
+if(visBtn)visBtn.addEventListener('click',()=>setTimeout(syncPrivacyClass,20));
+
+/* Hook show() with optional View Transitions API & reveal choreography */
+if(typeof window.show==='function'&&!window.show.__v18){
+  const origShow=window.show;
+  const wrapped=function(v,force){
+    const run=()=>{const res=origShow.apply(this,arguments);animateActiveView();onScroll();return res};
+    if(!reduceMotion()&&document.startViewTransition&&v!==window.cur&&!force){
+      try{document.startViewTransition(run);return}catch(e){}
+    }
+    return run();
+  };
+  wrapped.__v18=true;
+  window.show=wrapped;
+}
+addEventListener('load',()=>setTimeout(animateActiveView,120));
+
+/* =====================================================================
+   7. COMMAND PALETTE (#v18Cmd)
+   ===================================================================== */
+let cmdEl=null,cmdSel=0,cmdItems=[];
+function buildCmdList(){
+  const go=v=>()=>{if(typeof window.show==='function')window.show(v)};
+  return [
+    {ic:'🏠',t:'Overview',sub:'Net worth & monthly plan',fn:go('ov')},
+    {ic:'📈',t:'Portfolio',sub:'Holdings, P&L & live quotes',fn:go('market')},
+    {ic:'💼',t:'Investments',sub:'Asset breakdown & ledger',fn:go('inv')},
+    {ic:'🏦',t:'Loans & Cards',sub:'Merged liabilities & wallet',fn:go('loan')},
+    {ic:'📊',t:'KPI Command Center',sub:'Monthly ratios & trends',fn:go('kpi')},
+    {ic:'📅',t:'Calendar',sub:'Monthly payment planner',fn:go('cal')},
+    {ic:'🔔',t:'Reminders Center',sub:'Due alerts & custom reminders',fn:()=>openReminders()},
+    {ic:'➕',t:'Add new reminder',sub:'Bill, SIP, tax or custom',fn:()=>openReminders(true)},
+    {ic:'💸',t:'Record a sale',sub:'Sell current holding',fn:()=>{if(typeof openSaleDialog==='function')openSaleDialog('current')}},
+    {ic:'🧾',t:'Add previous sale (log only)',sub:'Historical sale ledger entry',fn:()=>{if(typeof openSaleDialog==='function')openSaleDialog('hist')}},
+    {ic:'📑',t:'Excel Sheet Studio',sub:'Inspect & edit workbook',fn:go('excel')},
+    {ic:'📖',t:'How-to guides',sub:'Account & loan guidance',fn:go('guide')},
+    {ic:'⚙',t:'Profile & settings',sub:'Workbook, lock & theme',fn:go('profile')},
+    {ic:'☁',t:'Cloud backup',sub:'Google Drive sync',fn:()=>{if(window.CLOUD&&typeof CLOUD.open==='function')CLOUD.open()}},
+    {ic:'🌓',t:'Toggle Dark / Light mode',sub:'Switch theme',fn:()=>{const s=$('#theme');if(s){const next=document.body.classList.contains('theme-light')?'dark':'light';s.value=next;s.dispatchEvent(new Event('change'))}else{document.body.classList.toggle('theme-light')}}},
+    {ic:'👁',t:'Hide / show amounts',sub:'Privacy blur toggle',fn:()=>{const b=$('#visibility');if(b)b.click()}},
+  ];
+}
+function ensureCmd(){
+  if(cmdEl)return cmdEl;
+  cmdEl=document.createElement('div');cmdEl.id='v18Cmd';cmdEl.setAttribute('role','dialog');cmdEl.setAttribute('aria-modal','true');cmdEl.setAttribute('aria-label','Command palette');
+  cmdEl.innerHTML='<div class="v18-cmd-box"><div class="v18-cmd-hd"><span aria-hidden="true">⌕</span><input id="v18CmdIn" type="text" placeholder="Jump to a page or action…" autocomplete="off" spellcheck="false"><button type="button" class="btn sm" id="v18CmdX" aria-label="Close">✕</button></div><div class="v18-cmd-list" id="v18CmdList"></div></div>';
+  document.body.appendChild(cmdEl);
+  cmdEl.addEventListener('click',e=>{if(e.target===cmdEl)closeCmd()});
+  $('#v18CmdX').onclick=closeCmd;
+  $('#v18CmdIn').addEventListener('input',renderCmd);
+  $('#v18CmdIn').addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();cmdSel=Math.min(cmdSel+1,Math.max(0,cmdItems.length-1));paintCmdSel()}
+    else if(e.key==='ArrowUp'){e.preventDefault();cmdSel=Math.max(0,cmdSel-1);paintCmdSel()}
+    else if(e.key==='Enter'){e.preventDefault();if(cmdItems[cmdSel]){closeCmd();cmdItems[cmdSel].fn()}}
+    else if(e.key==='Escape')closeCmd();
+  });
+  return cmdEl;
+}
+function paintCmdSel(){
+  $$('#v18CmdList .v18-cmd-it').forEach((el,i)=>el.classList.toggle('sel',i===cmdSel));
+  const cur=$('#v18CmdList .v18-cmd-it.sel');if(cur)cur.scrollIntoView({block:'nearest'});
+}
+function renderCmd(){
+  const q=(($('#v18CmdIn')||{}).value||'').trim().toLowerCase();
+  const all=buildCmdList();
+  cmdItems=q?all.filter(x=>(x.t+' '+x.sub).toLowerCase().includes(q)):all;
+  cmdSel=0;
+  const host=$('#v18CmdList');if(!host)return;
+  host.innerHTML=cmdItems.length?cmdItems.map((x,i)=>'<button type="button" class="v18-cmd-it'+(i===0?' sel':'')+'" data-ci="'+i+'"><span class="v18-cmd-ic">'+x.ic+'</span><span>'+escH(x.t)+'</span><small>'+escH(x.sub)+'</small></button>').join(''):'<div class="v18-rem-empty">No matching actions.</div>';
+  $$('#v18CmdList .v18-cmd-it').forEach(b=>b.onclick=()=>{const it=cmdItems[+b.dataset.ci];closeCmd();if(it)it.fn()});
+}
+function openCmd(){ensureCmd();$('#v18CmdIn').value='';renderCmd();cmdEl.classList.add('open');setTimeout(()=>{try{$('#v18CmdIn').focus()}catch(e){}},60)}
+function closeCmd(){if(cmdEl)cmdEl.classList.remove('open')}
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(cmdEl&&cmdEl.classList.contains('open'))closeCmd();else openCmd()}
+  else if(e.key==='Escape'){if(cmdEl&&cmdEl.classList.contains('open'))closeCmd();else if(remEl&&remEl.classList.contains('open'))closeReminders()}
+});
+
+/* =====================================================================
+   8. REMINDERS CENTER & NATIVE ANDROID SCHEDULER (#v18Rem)
+   - Auto calendar due reminders (customizable time & lead days)
+   - Custom personal reminders CRUD (repeat, category, snooze, done)
+   - Native Android notification channel + Mark paid / Snooze actions
+   - Test notification button + live bell badge + Web fallback
+   ===================================================================== */
+const REM_PREFS_K='financeReminderPrefs', REM_LIST_K='financeCustomReminders';
+const CH_ID='money_reminders', ACT_DUE='MONEY_DUE_ACTION', ACT_CUSTOM='MONEY_CUSTOM_ACTION';
+const AUTO_BASE=910000, CUSTOM_BASE=920000, TEST_ID=929999;
+
+const defaultPrefs=()=>({enabled:false,hour:9,minute:0,leads:[1,0],overdue:true});
+function getPrefs(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(REM_PREFS_K)||'null');
+    const legacyOn=localStorage.getItem('fdNotif')==='1';
+    const d=defaultPrefs();
+    if(!raw)return Object.assign(d,{enabled:legacyOn});
+    return {
+      enabled:!!raw.enabled,
+      hour:Math.min(23,Math.max(0,parseInt(raw.hour,10)||0)),
+      minute:Math.min(59,Math.max(0,parseInt(raw.minute,10)||0)),
+      leads:Array.isArray(raw.leads)&&raw.leads.length?raw.leads.map(Number).filter(n=>[0,1,3,7].includes(n)):[1,0],
+      overdue:raw.overdue!==false
+    };
+  }catch(e){return defaultPrefs()}
+}
+function savePrefs(p){
+  try{
+    localStorage.setItem(REM_PREFS_K,JSON.stringify(p));
+    localStorage.setItem('fdNotif',p.enabled?'1':'0');
+  }catch(e){}
+}
+function getCustoms(){
+  try{const a=JSON.parse(localStorage.getItem(REM_LIST_K)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}
+}
+function saveCustoms(a){try{localStorage.setItem(REM_LIST_K,JSON.stringify(a))}catch(e){}}
+const fmtTime=(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+const fmtMoney=v=>v>0?'₹'+Math.round(+v).toLocaleString('en-IN'):'';
+const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function parseLocalDT(dateStr,timeStr){
+  const [y,mo,da]=(dateStr||todayIso()).split('-').map(Number);
+  const [hr,mi]=(timeStr||'09:00').split(':').map(Number);
+  return new Date(y,(mo||1)-1,da||1,hr||0,mi||0,0);
+}
+function nextRepeatDate(dateStr,rep){
+  const d=parseLocalDT(dateStr,'12:00');
+  if(rep==='daily')d.setDate(d.getDate()+1);
+  else if(rep==='weekly')d.setDate(d.getDate()+7);
+  else if(rep==='monthly')d.setMonth(d.getMonth()+1);
+  else return null;
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function calendarDueItems(){
+  const out=[],now=new Date(),p=getPrefs();
+  if(typeof window.sched!=='function'||typeof window.calAdded!=='function')return out;
+  try{
+    const list=window.sched()||[];
+    for(let k=0;k<2;k++){
+      const d0=new Date(now.getFullYear(),now.getMonth()+k,1);
+      const yy=d0.getFullYear(),mm=d0.getMonth(),dim=new Date(yy,mm+1,0).getDate();
+      list.forEach(x=>{
+        if(!(x.amt>0)||!x.r||!x.r.Item)return;
+        const paid=window.calAdded(yy,mm,x.r.Item,x.amt);
+        if(paid>=x.amt-0.01)return;
+        const day=Math.min(Math.max(1,x.day||1),dim);
+        const due=new Date(yy,mm,day,p.hour,p.minute,0);
+        const ageDays=(now-due)/864e5;
+        if(ageDays>45)return;
+        out.push({item:x.r.Item,amt:x.amt,yy,mm,day,due,overdue:due<now&&ageDays>0,isToday:due.toDateString()===now.toDateString()});
+      });
+    }
+  }catch(e){}
+  return out.sort((a,b)=>a.due-b.due);
+}
+function badgeCount(){
+  const now=new Date(),todayEnd=new Date(now.getFullYear(),now.getMonth(),now.getDate(),23,59,59);
+  const dueN=calendarDueItems().filter(x=>x.due<=todayEnd).length;
+  const custN=getCustoms().filter(r=>!r.done&&parseLocalDT(r.date,r.time)<=todayEnd).length;
+  return dueN+custN;
+}
+function updateBadge(){
+  const n=badgeCount(),b=$('#v18BellBadge'),btn=$('#v18BellBtn');
+  if(!b)return;
+  if(n>0){b.hidden=false;b.textContent=n>99?'99+':String(n);if(btn)btn.classList.add('v18-ring');setTimeout(()=>btn&&btn.classList.remove('v18-ring'),750)}
+  else b.hidden=true;
+}
+
+/* Native Android Notification Channel + Actions + Sync */
+let channelReady=false,remSyncing=false,actionBound=false;
+async function ensureNativeSetup(){
+  const L=getLN();if(!L||channelReady)return;
+  channelReady=true;
+  try{
+    if(L.createChannel){
+      await L.createChannel({
+        id:CH_ID,name:'Money Reminders',description:'Due-date bills, SIPs, cards & custom financial reminders',
+        importance:4,visibility:1,sound:'default',vibration:true,lights:true,lightColor:'#2FB457'
+      });
+    }
+  }catch(e){}
+  try{
+    if(L.registerActionTypes){
+      await L.registerActionTypes({types:[
+        {id:ACT_DUE,actions:[{id:'mark_paid',title:'Mark paid'},{id:'snooze_1d',title:'Snooze 1 day'}]},
+        {id:ACT_CUSTOM,actions:[{id:'mark_done',title:'Done'},{id:'snooze_1d',title:'Snooze 1 day'}]}
+      ]});
+    }
+  }catch(e){}
+  if(!actionBound&&L.addListener){
+    actionBound=true;
+    try{
+      L.addListener('localNotificationActionPerformed',ev=>{
+        const n=ev&&ev.notification||{},ex=n.extra||{},aid=ev&&ev.actionId||'tap';
+        if(aid==='mark_paid'&&ex.kind==='due'&&ex.item){
+          markCalendarItemPaid(ex.yy,ex.mm,ex.item,ex.amt);
+          v18Toast('✓ Marked '+ex.item+' as paid');
+          return;
+        }
+        if(aid==='mark_done'&&ex.kind==='custom'&&ex.rid){
+          completeCustomReminder(ex.rid);
+          return;
+        }
+        if(aid==='snooze_1d'){
+          const tomorrow=new Date(Date.now()+864e5);
+          const p=getPrefs();tomorrow.setHours(p.hour,p.minute,0,0);
+          L.schedule({notifications:[{id:(ex.kind==='custom'?CUSTOM_BASE+Math.floor(Math.random()*500):AUTO_BASE+Math.floor(Math.random()*500)),title:n.title||'Money reminder',body:n.body||'',channelId:CH_ID,schedule:{at:tomorrow,allowWhileIdle:true},extra:ex}]}).catch(()=>{});
+          v18Toast('Snoozed until tomorrow '+fmtTime(p.hour,p.minute));
+          return;
+        }
+        if(ex.kind==='custom')openReminders();
+        else{if(typeof window.show==='function')window.show('cal');setTimeout(()=>openReminders(),220)}
+      });
+    }catch(e){}
+  }
+}
+function markCalendarItemPaid(yy,mm,item,amt){
+  try{
+    if(typeof window.calDoneKey==='function'&&typeof window.CALAMT==='object'){
+      const k=window.calDoneKey(yy,mm,item);
+      const prev=typeof window.calAdded==='function'?window.calAdded(yy,mm,item,amt):0;
+      if(typeof window.calLogTransaction==='function')window.calLogTransaction(yy,mm+1,item,prev,amt,'Marked paid from reminder');
+      window.CALAMT[k]=amt;
+      if(typeof window.saveCalendarState==='function')window.saveCalendarState();
+      if(typeof window.renderCal==='function')window.renderCal();
+      if(window.cur==='ov'&&typeof window.show==='function')window.show('ov',true);
+    }
+  }catch(e){}
+  syncAllReminders();
+  updateBadge();
+  renderReminders();
+}
+async function permState(){
+  const L=getLN();
+  if(L){
+    try{const r=await L.checkPermissions();return (r&&r.display)||'prompt'}catch(e){return'prompt'}
+  }
+  if(typeof Notification!=='undefined')return Notification.permission;
+  return 'web-toast';
+}
+async function requestNotifPerm(){
+  const L=getLN();
+  if(L){
+    await ensureNativeSetup();
+    try{const r=await L.requestPermissions();return (r&&r.display)||'denied'}catch(e){return'denied'}
+  }
+  if(typeof Notification!=='undefined'){
+    try{return await Notification.requestPermission()}catch(e){return'denied'}
+  }
+  return 'web-toast';
+}
+async function syncAllReminders(){
+  updateBadge();
+  const L=getLN();if(!L||remSyncing)return 0;
+  remSyncing=true;
+  let scheduledCount=0;
+  try{
+    await ensureNativeSetup();
+    const pend=await L.getPending();
+    const mine=((pend&&pend.notifications)||[]).filter(n=>n.id>=AUTO_BASE&&n.id<TEST_ID).map(n=>({id:n.id}));
+    if(mine.length)await L.cancel({notifications:mine});
+
+    const p=getPrefs(),now=new Date(),items=[];
+    if(p.enabled){
+      const dueList=calendarDueItems();
+      const horizon=new Date(now.getTime()+21*864e5);
+      let overCount=0;
+      dueList.forEach(x=>{
+        if(x.overdue){
+          if(p.overdue&&overCount<6){
+            overCount++;
+            const at=new Date(now.getFullYear(),now.getMonth(),now.getDate(),p.hour,p.minute,0);
+            if(at<=now)at.setDate(at.getDate()+1);
+            items.push({id:AUTO_BASE+items.length,title:'Overdue: '+x.item,body:fmtMoney(x.amt)+' pending · tap to mark paid',at,act:ACT_DUE,extra:{kind:'due',item:x.item,yy:x.yy,mm:x.mm,amt:x.amt}});
+          }
+          return;
+        }
+        if(x.due>horizon)return;
+        p.leads.forEach(ld=>{
+          const at=new Date(x.yy,x.mm,x.day-ld,p.hour,p.minute,0);
+          if(at>now&&items.length<45){
+            const lbl=ld===0?'Due today':ld===1?'Due tomorrow':'Due in '+ld+' days';
+            items.push({id:AUTO_BASE+items.length,title:lbl+': '+x.item,body:fmtMoney(x.amt)+' planned · tap to manage',at,act:ACT_DUE,extra:{kind:'due',item:x.item,yy:x.yy,mm:x.mm,amt:x.amt}});
+          }
+        });
+      });
+    }
+    const customs=getCustoms().filter(r=>!r.done);
+    customs.forEach((r,idx)=>{
+      const at=parseLocalDT(r.date,r.time);
+      if(at>now&&idx<50){
+        items.push({id:CUSTOM_BASE+idx,title:r.title+(r.amt>0?' · '+fmtMoney(r.amt):''),body:(r.cat||'Reminder')+(r.notes?' · '+r.notes:''),at,act:ACT_CUSTOM,extra:{kind:'custom',rid:r.id}});
+      }
+    });
+    if(items.length){
+      await L.schedule({notifications:items.slice(0,80).map(it=>({
+        id:it.id,title:it.title,body:it.body,channelId:CH_ID,actionTypeId:it.act,
+        schedule:{at:it.at,allowWhileIdle:true},extra:it.extra
+      }))});
+      scheduledCount=Math.min(items.length,80);
+    }
+  }catch(e){}
+  remSyncing=false;
+  return scheduledCount;
+}
+async function sendTestNotification(){
+  const perm=await requestNotifPerm();
+  if(perm==='denied'){v18Toast('Allow notifications for Money in Android settings.');return}
+  const L=getLN();
+  if(L){
+    try{
+      await ensureNativeSetup();
+      await L.schedule({notifications:[{
+        id:TEST_ID,title:'Money reminder test',body:'Notifications are active and ready for due dates.',
+        channelId:CH_ID,schedule:{at:new Date(Date.now()+2000),allowWhileIdle:true},extra:{kind:'custom'}
+      }]});
+      v18Toast('🔔 Test alert arrives in 2 seconds');
+      return;
+    }catch(e){v18Toast('Could not schedule test alert: '+(e&&e.message||e));return}
+  }
+  if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
+    try{new Notification('Money reminder test',{body:'Browser notifications are working!',icon:'icons/icon-192.png'});v18Toast('✓ Test notification sent');return}catch(e){}
+  }
+  v18Toast('🔔 Test alert (in-app fallback · install Android APK for lockscreen alerts)');
+}
+function completeCustomReminder(id){
+  const list=getCustoms();
+  const it=list.find(x=>x.id===id);if(!it)return;
+  if(it.repeat&&it.repeat!=='once'){
+    const nxt=nextRepeatDate(it.date,it.repeat);
+    if(nxt){it.date=nxt;v18Toast('✓ Done · next scheduled for '+nxt)}
+    else it.done=true;
+  }else{
+    it.done=true;v18Toast('✓ Reminder completed');
+  }
+  saveCustoms(list);syncAllReminders();renderReminders();
+}
+function snoozeCustomReminder(id,mode){
+  const list=getCustoms(),it=list.find(x=>x.id===id);if(!it)return;
+  const d=new Date();
+  if(mode==='1h')d.setHours(d.getHours()+1);
+  else if(mode==='1d'){d.setDate(d.getDate()+1);const p=getPrefs();d.setHours(p.hour,p.minute,0,0)}
+  else{d.setDate(d.getDate()+7);const p=getPrefs();d.setHours(p.hour,p.minute,0,0)}
+  it.date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  it.time=fmtTime(d.getHours(),d.getMinutes());
+  it.done=false;
+  saveCustoms(list);syncAllReminders();renderReminders();
+  v18Toast('Snoozed to '+it.date+' '+it.time);
+}
+function deleteCustomReminder(id){
+  saveCustoms(getCustoms().filter(x=>x.id!==id));syncAllReminders();renderReminders();
+}
+
+/* Reminders Center UI */
+let remEl=null,remTab='upcoming',remEditId=null;
+function ensureRem(){
+  if(remEl)return remEl;
+  remEl=document.createElement('div');remEl.id='v18Rem';remEl.setAttribute('role','dialog');remEl.setAttribute('aria-modal','true');remEl.setAttribute('aria-label','Reminders Center');
+  remEl.innerHTML=`<div class="v18-rem-box">
+    <div class="v18-rem-grip"></div>
+    <div class="v18-rem-hd">
+      <div style="flex:1;min-width:0"><h2>Reminders</h2><p>Due bills, SIPs &amp; custom alerts${isNative?' · Android native':' · browser mode'}</p></div>
+      <button type="button" class="btn sm p" id="v18RemAddToggle">＋ Add</button>
+      <button type="button" class="btn sm" id="v18RemClose" aria-label="Close">✕</button>
+    </div>
+    <div class="v18-rem-body">
+      <div class="v18-rem-status" id="v18RemStatus"></div>
+      <form class="v18-rem-form" id="v18RemForm" hidden>
+        <div style="font:800 .88rem Sora,sans-serif" id="v18RemFormTtl">New reminder</div>
+        <label>Title<input id="v18RFTitle" type="text" placeholder="e.g. Review Axis credit card bill" required></label>
+        <div class="v18-rem-grid2">
+          <label>Date<input id="v18RFDate" type="date" required></label>
+          <label>Time<input id="v18RFTime" type="time" value="09:00" required></label>
+        </div>
+        <div class="v18-rem-grid2">
+          <label>Amount (optional ₹)<input id="v18RFAmt" type="number" min="0" step="1" placeholder="e.g. 5000"></label>
+          <label>Repeat<select id="v18RFRep"><option value="once">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+        </div>
+        <div class="v18-rem-grid2">
+          <label>Category<select id="v18RFCat"><option>Bill</option><option>SIP / Invest</option><option>Card</option><option>Tax / Insurance</option><option>Custom</option></select></label>
+          <label>Notes (optional)<input id="v18RFNotes" type="text" placeholder="Short note"></label>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+          <button type="button" class="btn sm" id="v18RFCancel">Cancel</button>
+          <button type="submit" class="btn sm p">Save reminder</button>
+        </div>
+      </form>
+      <div class="v18-rem-tabs" role="tablist">
+        <button type="button" data-rt="upcoming" class="on">Upcoming</button>
+        <button type="button" data-rt="calendar">Calendar dues</button>
+        <button type="button" data-rt="done">Completed</button>
+      </div>
+      <div class="v18-rem-list" id="v18RemList"></div>
+      <details style="border:1px solid var(--v18-line);border-radius:16px;padding:10px 14px;background:var(--v18-surf-2)">
+        <summary style="cursor:pointer;font:700 .84rem Figtree,sans-serif">Auto-reminder settings (Calendar dues)</summary>
+        <div style="display:grid;gap:12px;margin-top:12px">
+          <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 .84rem Figtree,sans-serif">
+            <span>Schedule Android alerts for Calendar dues</span>
+            <input type="checkbox" id="v18RPOn" style="width:20px;height:20px;accent-color:var(--v18-accent)">
+          </label>
+          <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 .84rem Figtree,sans-serif">
+            <span>Alert time</span>
+            <input type="time" id="v18RPTime" style="min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--v18-line-strong);background:var(--v18-surf);color:var(--v18-ink);font:600 .86rem Figtree,sans-serif">
+          </label>
+          <div>
+            <div style="font:700 .74rem Figtree,sans-serif;color:var(--v18-mut);margin-bottom:6px">Notify me</div>
+            <div class="v18-rem-chips" id="v18RPLeads">
+              <button type="button" class="v18-rem-chip" data-ld="7">7d before</button>
+              <button type="button" class="v18-rem-chip" data-ld="3">3d before</button>
+              <button type="button" class="v18-rem-chip" data-ld="1">1d before</button>
+              <button type="button" class="v18-rem-chip" data-ld="0">On due day</button>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 .84rem Figtree,sans-serif">
+            <span>Daily nudge for overdue unpaid items</span>
+            <input type="checkbox" id="v18RPOver" style="width:20px;height:20px;accent-color:var(--v18-accent)">
+          </label>
+        </div>
+      </details>
+    </div>
+  </div>`;
+  document.body.appendChild(remEl);
+  remEl.addEventListener('click',e=>{if(e.target===remEl)closeReminders()});
+  $('#v18RemClose').onclick=closeReminders;
+  $('#v18RemAddToggle').onclick=()=>{remEditId=null;const f=$('#v18RemForm');f.hidden=!f.hidden;if(!f.hidden){$('#v18RemFormTtl').textContent='New reminder';$('#v18RFTitle').value='';$('#v18RFDate').value=todayIso();$('#v18RFTime').value=fmtTime(getPrefs().hour,getPrefs().minute);$('#v18RFAmt').value='';$('#v18RFRep').value='once';$('#v18RFCat').value='Bill';$('#v18RFNotes').value='';setTimeout(()=>$('#v18RFTitle').focus(),50)}};
+  $('#v18RFCancel').onclick=()=>{$('#v18RemForm').hidden=true;remEditId=null};
+  $('#v18RemForm').onsubmit=e=>{
+    e.preventDefault();
+    const title=$('#v18RFTitle').value.trim();if(!title)return;
+    const item={
+      id:remEditId||('rem-'+Date.now()+'-'+Math.random().toString(36).slice(2,6)),
+      title,date:$('#v18RFDate').value||todayIso(),time:$('#v18RFTime').value||'09:00',
+      amt:Math.max(0,Number($('#v18RFAmt').value)||0),repeat:$('#v18RFRep').value||'once',
+      cat:$('#v18RFCat').value||'Custom',notes:$('#v18RFNotes').value.trim(),done:false
+    };
+    const list=getCustoms();
+    const idx=list.findIndex(x=>x.id===item.id);
+    if(idx>=0)list[idx]=item;else list.push(item);
+    saveCustoms(list);$('#v18RemForm').hidden=true;remEditId=null;remTab='upcoming';
+    syncAllReminders();renderReminders();v18Toast('✓ Reminder saved');
+  };
+  $$('.v18-rem-tabs button',remEl).forEach(b=>b.onclick=()=>{remTab=b.dataset.rt;renderReminders()});
+  const savePrefUI=()=>{
+    const p=getPrefs();
+    p.enabled=$('#v18RPOn').checked;
+    const [hr,mi]=($('#v18RPTime').value||'09:00').split(':').map(Number);
+    p.hour=isFinite(hr)?hr:9;p.minute=isFinite(mi)?mi:0;
+    p.overdue=$('#v18RPOver').checked;
+    const leads=$$('#v18RPLeads .v18-rem-chip.on').map(x=>+x.dataset.ld);
+    p.leads=leads.length?leads:[0];
+    savePrefs(p);syncAllReminders().then(n=>v18Toast(p.enabled?'✓ Auto-reminders updated ('+n+' scheduled)':'Auto-reminders turned off'));renderRemStatus();
+  };
+  $('#v18RPOn').onchange=async()=>{if($('#v18RPOn').checked){const st=await requestNotifPerm();if(st==='denied'){$('#v18RPOn').checked=false;v18Toast('Allow notifications in Android settings.');renderRemStatus();return}}savePrefUI()};
+  $('#v18RPTime').onchange=savePrefUI;
+  $('#v18RPOver').onchange=savePrefUI;
+  $$('#v18RPLeads .v18-rem-chip').forEach(ch=>ch.onclick=()=>{ch.classList.toggle('on');if(!$$('#v18RPLeads .v18-rem-chip.on').length)ch.classList.add('on');savePrefUI()});
+  return remEl;
+}
+async function renderRemStatus(){
+  const host=$('#v18RemStatus');if(!host)return;
+  const st=await permState();
+  const p=getPrefs();
+  const pill=st==='granted'?['ok','● Alerts allowed']:st==='denied'?['bad','● Permission denied']:st==='web-toast'?['warn','● In-app mode']:['warn','● Enable alerts'];
+  host.innerHTML='<span class="v18-rem-pill '+pill[0]+'">'+pill[1]+'</span><span class="mut" style="font-size:.76rem;flex:1;min-width:120px">Auto-dues: '+(p.enabled?'<b>ON</b> · '+fmtTime(p.hour,p.minute):'OFF')+'</span>'+(st!=='granted'&&st!=='web-toast'?'<button type="button" class="btn sm p" id="v18RemPermBtn">Enable</button>':'')+'<button type="button" class="btn sm" id="v18RemTestBtn">Test alert</button>';
+  const pb=$('#v18RemPermBtn');if(pb)pb.onclick=async()=>{const r=await requestNotifPerm();if(r==='granted'){const pp=getPrefs();pp.enabled=true;savePrefs(pp);await syncAllReminders();v18Toast('✓ Notifications enabled')}else v18Toast('Permission denied — enable in Android Settings');renderReminders()};
+  const tb=$('#v18RemTestBtn');if(tb)tb.onclick=sendTestNotification;
+}
+function renderReminders(){
+  if(!remEl)return;
+  renderRemStatus();
+  const p=getPrefs();
+  $('#v18RPOn').checked=p.enabled;
+  $('#v18RPTime').value=fmtTime(p.hour,p.minute);
+  $('#v18RPOver').checked=p.overdue;
+  $$('#v18RPLeads .v18-rem-chip').forEach(ch=>ch.classList.toggle('on',p.leads.includes(+ch.dataset.ld)));
+  $$('.v18-rem-tabs button',remEl).forEach(b=>b.classList.toggle('on',b.dataset.rt===remTab));
+
+  const host=$('#v18RemList'),now=new Date();
+  if(remTab==='calendar'){
+    const dues=calendarDueItems();
+    host.innerHTML=dues.length?dues.map(x=>'<div class="v18-rem-card'+(x.overdue?' overdue':'')+'"><button type="button" class="v18-rem-chk" data-cal-pay="'+escH(x.item)+'" data-yy="'+x.yy+'" data-mm="'+x.mm+'" data-amt="'+x.amt+'" title="Mark paid">✓</button><div><div class="v18-rem-title">'+escH(x.item)+'</div><div class="v18-rem-meta"><span class="v18-rem-cat">'+(x.overdue?'Overdue':x.isToday?'Due today':'Due '+x.due.toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</span><b>'+fmtMoney(x.amt)+'</b></div></div><div class="v18-rem-acts"><button type="button" data-cal-open="1">Open</button></div></div>').join(''):'<div class="v18-rem-empty">All calendar commitments for this window are paid! 🎉</div>';
+    $$('[data-cal-pay]',host).forEach(b=>b.onclick=()=>markCalendarItemPaid(+b.dataset.yy,+b.dataset.mm,b.dataset.calPay,+b.dataset.amt));
+    $$('[data-cal-open]',host).forEach(b=>b.onclick=()=>{closeReminders();if(typeof window.show==='function')window.show('cal')});
+    return;
+  }
+  const all=getCustoms().slice().sort((a,b)=>parseLocalDT(a.date,a.time)-parseLocalDT(b.date,b.time));
+  const list=all.filter(r=>remTab==='done'?!!r.done:!r.done);
+  if(!list.length){
+    host.innerHTML='<div class="v18-rem-empty">'+(remTab==='done'?'No completed reminders yet.':'No custom reminders yet.<br>Tap <b>＋ Add</b> above to create a bill, SIP, card, or tax alert.')+'</div>';
+    return;
+  }
+  host.innerHTML=list.map(r=>{
+    const dt=parseLocalDT(r.date,r.time),over=!r.done&&dt<now;
+    const whenTxt=dt.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' · '+r.time+(r.repeat&&r.repeat!=='once'?' · '+r.repeat:'');
+    return '<div class="v18-rem-card'+(r.done?' done':'')+(over?' overdue':'')+'">'+
+      '<button type="button" class="v18-rem-chk'+(r.done?' on':'')+'" data-rdone="'+escH(r.id)+'" aria-label="Toggle done">'+(r.done?'✓':'')+'</button>'+
+      '<div><div class="v18-rem-title">'+escH(r.title)+(r.amt>0?' · <span style="color:var(--v18-accent-2)">'+fmtMoney(r.amt)+'</span>':'')+'</div>'+
+      '<div class="v18-rem-meta"><span class="v18-rem-cat">'+escH(r.cat||'Custom')+'</span><span>'+(over?'Overdue · ':'')+escH(whenTxt)+'</span>'+(r.notes?'<span>· '+escH(r.notes)+'</span>':'')+'</div></div>'+
+      '<div class="v18-rem-acts">'+(!r.done?'<button type="button" data-rsnz="'+escH(r.id)+'" title="Snooze 1 day">+1d</button><button type="button" data-redit="'+escH(r.id)+'" title="Edit">✎</button>':'')+'<button type="button" data-rdel="'+escH(r.id)+'" title="Delete">✕</button></div></div>';
+  }).join('');
+  $$('[data-rdone]',host).forEach(b=>b.onclick=()=>{
+    const id=b.dataset.rdone,arr=getCustoms(),x=arr.find(z=>z.id===id);if(!x)return;
+    if(x.done){x.done=false;saveCustoms(arr);syncAllReminders();renderReminders()}else completeCustomReminder(id);
+  });
+  $$('[data-rsnz]',host).forEach(b=>b.onclick=()=>snoozeCustomReminder(b.dataset.rsnz,'1d'));
+  $$('[data-redit]',host).forEach(b=>b.onclick=()=>{
+    const x=getCustoms().find(z=>z.id===b.dataset.redit);if(!x)return;
+    remEditId=x.id;$('#v18RemForm').hidden=false;$('#v18RemFormTtl').textContent='Edit reminder';
+    $('#v18RFTitle').value=x.title;$('#v18RFDate').value=x.date;$('#v18RFTime').value=x.time;$('#v18RFAmt').value=x.amt||'';$('#v18RFRep').value=x.repeat||'once';$('#v18RFCat').value=x.cat||'Custom';$('#v18RFNotes').value=x.notes||'';
+  });
+  $$('[data-rdel]',host).forEach(b=>b.onclick=()=>deleteCustomReminder(b.dataset.rdel));
+}
+function openReminders(openForm){
+  ensureRem();remEl.classList.add('open');renderReminders();
+  if(openForm){remEditId=null;$('#v18RemForm').hidden=false;$('#v18RFDate').value=todayIso();$('#v18RFTime').value=fmtTime(getPrefs().hour,getPrefs().minute)}
+}
+function closeReminders(){if(remEl)remEl.classList.remove('open')}
+window.openReminders=openReminders;
+window.FD=window.FD||{};
+window.FD.reminders={open:openReminders,close:closeReminders,sync:syncAllReminders,count:badgeCount};
+
+/* Inject quick Reminders button in Calendar header & Profile */
+const calAlertsBtn=$('#calAlertsBtn');
+if(calAlertsBtn&&!$('#v18CalRemBtn')){
+  const cb=document.createElement('button');cb.type='button';cb.className='btn';cb.id='v18CalRemBtn';cb.textContent='🔔 Reminders';
+  cb.onclick=()=>openReminders();calAlertsBtn.parentNode.insertBefore(cb,calAlertsBtn);
+}
+const pfpData=$('#pfpData');
+if(pfpData&&!$('#v18PfpRemRow')){
+  const row=document.createElement('div');row.className='pfp-row';row.id='v18PfpRemRow';
+  row.innerHTML='<div class="pfp-t"><b>Reminders &amp; alerts</b><small>Due bills, SIPs, custom alerts &amp; Android notifications</small></div><div class="pfp-ctl"><button type="button" class="btn p" id="v18PfpRemOpen">Manage</button></div>';
+  pfpData.appendChild(row);
+  $('#v18PfpRemOpen').onclick=()=>openReminders();
+}
+
+/* Initial sync & refresh hooks */
+addEventListener('load',()=>{
+  setTimeout(()=>{updateBadge();if(isNative)syncAllReminders()},1200);
+});
+if(isNative){
+  const App=(window.FD&&FD.native&&FD.native.plug('App'))||(cap&&cap.Plugins&&cap.Plugins.App);
+  if(App&&App.addListener){try{App.addListener('appStateChange',s=>{if(s&&s.isActive){updateBadge();syncAllReminders()}})}catch(e){}}
+}
+// Refresh badge periodically when calendar ticks change
+const chkList=$('#calChecklist');
+if(chkList){try{new MutationObserver(()=>{setTimeout(()=>{updateBadge();if(isNative)syncAllReminders()},400)}).observe(chkList,{childList:true,subtree:false})}catch(e){}}
+})();
 </script>
 </body>
 </html>
