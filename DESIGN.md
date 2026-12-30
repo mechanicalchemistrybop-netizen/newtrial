@@ -43,3 +43,4 @@ Synthesized from **`awesome-design-md`** (`VoltAgent/awesome-design-md`):
 2. **`paper`** (`v22.1`) — Paper & Graphite Emerald
 3. **`impeccable`** (`v20.1`) — Forest & Alabaster Operate Mode
 4. **`joy`** (`v20.0`) — Source Serif 4 + Forest Joy Dashboards
+5. **`coinbase`** (`v24.0`) — Institutional Wealth (`#0052FF`, `#FFFFFF`/`#0A0B0D`, `#05B169`/`#CF202F`, mono numerals, `24px` cards, `100px` pill CTAs)
