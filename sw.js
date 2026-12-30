@@ -1,4 +1,4 @@
-/* Money dashboard service worker · v23.4
+/* Money dashboard service worker · v23.5
    - Opens instantly from the cached shell, then checks for a newer index.html in the background
      (a single non-intrusive "New version ready" prompt appears in the app; never auto-reloads mid-edit).
    - Precaches only core shell & icons (SheetJS + Chart.js are already bundled inside index.html),
@@ -6,7 +6,7 @@
    - Supports URL hash/query shortcuts offline, version reporting (GET_VERSION), and branded offline fallback.
    - Never touches IndexedDB/localStorage, never caches workbooks (.xlsx/.csv), Google APIs, quote feeds,
      oauth-callback.html, or any other cross-origin financial data. */
-const VERSION = 'v23.4';
+const VERSION = 'v23.5';
 const SHELL = 'nx-shell-' + VERSION;
 const FONTS = 'nx-fonts-v1';
 const RUNTIME = 'nx-runtime-v1';
@@ -74,9 +74,9 @@ const stamp = r => r ? (r.headers.get('etag') || r.headers.get('last-modified') 
 const offlineHTML = () => new Response(
   '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
   '<title>Money — Offline</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;' +
-  'background:#F4F8F3;color:#18271D;text-align:center;padding:24px}.box{max-width:340px;background:#fff;border:1px solid #E1EBE2;' +
+  'background:#FBFCFD;color:#28253B;text-align:center;padding:24px}@media(prefers-color-scheme:dark){body{background:#171721!important;color:#EDEDF3!important}.box{background:#1E1E2A!important;border-color:rgba(237,237,243,.1)!important}p{color:#A3A3B2!important}}.box{max-width:340px;background:#fff;border:1px solid #DFDDDB;' +
   'border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(20,60,35,.08)}h1{font-size:1.3rem;margin:0 0 8px}p{font-size:.92rem;' +
-  'color:#64766B;line-height:1.45;margin:0 0 18px}button{border:0;border-radius:99px;background:#2FB457;color:#fff;font-weight:700;' +
+  'color:#554E7B;line-height:1.45;margin:0 0 18px}button{border:0;border-radius:99px;background:#5266EB;color:#fff;font-weight:700;' +
   'padding:12px 24px;font-size:.95rem;cursor:pointer}</style></head><body><div class="box"><h1>You are offline</h1>' +
   '<p>Money has not finished saving its offline copy yet. Connect once and reload to enable full offline access.</p>' +
   '<button onclick="location.reload()">Try again</button></div></body></html>',
