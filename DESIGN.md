@@ -47,3 +47,6 @@ Synthesized from **`awesome-design-md`** (`VoltAgent/awesome-design-md`):
 
 ## v24.1 · React Bits UI & Motion Layer
 Pure CSS + vanilla JS adaptation of [`DavidHDev/react-bits`](https://github.com/DavidHDev/react-bits) patterns (`Aurora`, `DotGrid`, `ShinyText`, `BorderGlow`, `Counter`, `MagicBento`, `SpotlightCard`, `BellToggle`, `GlassSurface` Dock, `GradualBlur`, `RubberSegment`, `GlareHover`, `SwipeRow`, `CardSwap`/`HoloCard`, `SloshGauge`, `SpringCheck`, `AnimatedList`, `SpecularButton`, `SwipeToast`, `TiltedCard`, `ElasticSlider`, `SlideCommit`) with zero new dependencies and a persistent **Motion effects: On / Reduced** toggle in Profile Settings (`localStorage: fdRbMotion`).
+
+## v24.2 · Full Proposal Implementation
+Implemented floating `GlassSurface` pill Dock, visible mobile `ShinyText` ticker, rounded `BorderGlow` odometer hero, tinted `SpotlightCard` bento tiles, `RubberSegment` pill Portfolio tabs + `LogoLoop` live movers rail + individual 20px holding cards, `CardSwap`/`HoloCard` deck + liquid `SloshGauge` right at top of Loans & Cards, 2×2 dark Activity Realised P&L, compact Sell sheet (`TiltedCard`, `ElasticSlider`, 3-up preview, visible `SlideCommit`), and asymmetric Desktop `MagicBento` workspace.
