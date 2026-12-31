@@ -44,3 +44,6 @@ Synthesized from **`awesome-design-md`** (`VoltAgent/awesome-design-md`):
 3. **`impeccable`** (`v20.1`) — Forest & Alabaster Operate Mode
 4. **`joy`** (`v20.0`) — Source Serif 4 + Forest Joy Dashboards
 5. **`coinbase`** (`v24.0`) — Institutional Wealth (`#0052FF`, `#FFFFFF`/`#0A0B0D`, `#05B169`/`#CF202F`, mono numerals, `24px` cards, `100px` pill CTAs)
+
+## v24.1 · React Bits UI & Motion Layer
+Pure CSS + vanilla JS adaptation of [`DavidHDev/react-bits`](https://github.com/DavidHDev/react-bits) patterns (`Aurora`, `DotGrid`, `ShinyText`, `BorderGlow`, `Counter`, `MagicBento`, `SpotlightCard`, `BellToggle`, `GlassSurface` Dock, `GradualBlur`, `RubberSegment`, `GlareHover`, `SwipeRow`, `CardSwap`/`HoloCard`, `SloshGauge`, `SpringCheck`, `AnimatedList`, `SpecularButton`, `SwipeToast`, `TiltedCard`, `ElasticSlider`, `SlideCommit`) with zero new dependencies and a persistent **Motion effects: On / Reduced** toggle in Profile Settings (`localStorage: fdRbMotion`).
