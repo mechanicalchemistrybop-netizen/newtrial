@@ -50,3 +50,6 @@ Pure CSS + vanilla JS adaptation of [`DavidHDev/react-bits`](https://github.com/
 
 ## v24.2 · Full Proposal Implementation
 Implemented floating `GlassSurface` pill Dock, visible mobile `ShinyText` ticker, rounded `BorderGlow` odometer hero, tinted `SpotlightCard` bento tiles, `RubberSegment` pill Portfolio tabs + `LogoLoop` live movers rail + individual 20px holding cards, `CardSwap`/`HoloCard` deck + liquid `SloshGauge` right at top of Loans & Cards, 2×2 dark Activity Realised P&L, compact Sell sheet (`TiltedCard`, `ElasticSlider`, 3-up preview, visible `SlideCommit`), and asymmetric Desktop `MagicBento` workspace.
+
+## v24.3 · unslop-anything Treat Pass
+Fixed `Retire & Liquid` double-count, stripped leaked dev badges (`BorderGlow`, `HoloCard`, `SloshGauge`, `TiltedCard`, `React Bits` copy), added keyboard/ARIA parity across custom controls, fixed `#CF202F` badge & Loans contrast, synced utilization rounding, and removed remaining Coinbase Dark green tints.
